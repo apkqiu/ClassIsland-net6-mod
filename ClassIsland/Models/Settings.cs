@@ -21,7 +21,6 @@ using ClassIsland.Shared.Enums;
 using ClassIsland.Shared.Models.Notification;
 using ClassIsland.Models.AllContributors;
 using ClassIsland.Services;
-using ClassIsland.Services.AppUpdating;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 using Microsoft.Extensions.Logging;
@@ -77,7 +76,6 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
     private string _selectedChannel = "https://install.appcenter.ms/api/v0.1/apps/hellowrc/classisland/distribution_groups/public";
     private DateTime _lastCheckUpdateTime = DateTime.MinValue;
     private AppCenterReleaseInfo _lastCheckUpdateInfoCache = new();
-    private UpdateStatus _lastUpdateStatus = UpdateStatus.UpToDate;
     private int _updateMode = 3;
     private bool _autoInstallUpdateNextStartup = true;
     private bool _isDebugOptionsEnabled = false;
@@ -124,7 +122,6 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
     private Dictionary<string, SpeedTestResult> _speedTestResults = new();
     private bool _isAutoSelectUpgradeMirror = true;
     private DateTime _lastSpeedTest = DateTime.MinValue;
-    private UpdateSourceKind _lastUpdateSourceKind = UpdateSourceKind.None;
     private string _updateReleaseInfo = "";
     private Version _updateVersion = new Version();
     private Release _lastCheckUpdateInfoCacheGitHub = new Release();
@@ -219,8 +216,9 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
 
     private string _selectedUpdateMirrorV2 = "main";
     private string _selectedUpdateChannelV2 = "stable";
-    private GptSoVitsSpeechSettings _gptSoVitsSpeechSettings = new();
     private double _mainWindowLineVerticalMargin = 5;
+    private bool _isSplitIslandEnabled = true;
+    private double _splitIslandSpacing = 6;
     private ObservableCollection<string> _trustedProfileIds = [];
     private bool _isNonExactCountdownEnabled = false;
     private bool _showDetailedStatusOnSplash = false;
@@ -1106,6 +1104,34 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
         }
     }
 
+    /// <summary>
+    /// 是否将主界面每一行的顶级组件拆分为独立的小岛。
+    /// </summary>
+    public bool IsSplitIslandEnabled
+    {
+        get => _isSplitIslandEnabled;
+        set
+        {
+            if (value == _isSplitIslandEnabled) return;
+            _isSplitIslandEnabled = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// 分体岛之间的水平间距。
+    /// </summary>
+    public double SplitIslandSpacing
+    {
+        get => _splitIslandSpacing;
+        set
+        {
+            if (value.Equals(_splitIslandSpacing)) return;
+            _splitIslandSpacing = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #region Components
@@ -1407,17 +1433,6 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
         }
     }
 
-    public GptSoVitsSpeechSettings GptSoVitsSpeechSettings
-    {
-        get => _gptSoVitsSpeechSettings;
-        set
-        {
-            if (Equals(value, _gptSoVitsSpeechSettings)) return;
-            _gptSoVitsSpeechSettings = value;
-            OnPropertyChanged();
-        }
-    }
-
     public bool NotificationUseStandaloneEffectUiThread
     {
         get => _notificationUseStandaloneEffectUiThread;
@@ -1462,183 +1477,6 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
         {
             if (value == _isAutomationWarningVisible) return;
             _isAutomationWarningVisible = value;
-            OnPropertyChanged();
-        }
-    }
-
-    #endregion
-
-    #region AppUpgrades
-
-    /// <summary>
-    /// 更新模式
-    /// </summary>
-    /// 
-    public int UpdateMode
-    {
-        get => _updateMode;
-        set
-        {
-            if (value == _updateMode) return;
-            _updateMode = value;
-            OnPropertyChanged();
-        }
-    }
-
-    [Obsolete]
-    public string SelectedChannel
-    {
-        get => _selectedChannel;
-        set
-        {
-            if (value == _selectedChannel) return;
-            _selectedChannel = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public DateTime LastCheckUpdateTime
-    {
-        get => _lastCheckUpdateTime;
-        set
-        {
-            if (value.Equals(_lastCheckUpdateTime)) return;
-            _lastCheckUpdateTime = value;
-            OnPropertyChanged();
-        }
-    }
-
-
-    public UpdateStatus LastUpdateStatus
-    {
-        get => _lastUpdateStatus;
-        set
-        {
-            if (value == _lastUpdateStatus) return;
-            _lastUpdateStatus = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public bool AutoInstallUpdateNextStartup
-    {
-        get => _autoInstallUpdateNextStartup;
-        set
-        {
-            if (value == _autoInstallUpdateNextStartup) return;
-            _autoInstallUpdateNextStartup = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public Dictionary<string, SpeedTestResult> SpeedTestResults
-    {
-        get => _speedTestResults;
-        set
-        {
-            if (Equals(value, _speedTestResults)) return;
-            _speedTestResults = value;
-            OnPropertyChanged();
-        }
-    }
-
-
-    public bool IsAutoSelectUpgradeMirror
-    {
-        get => _isAutoSelectUpgradeMirror;
-        set
-        {
-            if (value == _isAutoSelectUpgradeMirror) return;
-            _isAutoSelectUpgradeMirror = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public DateTime LastSpeedTest
-    {
-        get => _lastSpeedTest;
-        set
-        {
-            if (value.Equals(_lastSpeedTest)) return;
-            _lastSpeedTest = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public UpdateSourceKind LastUpdateSourceKind
-    {
-        get => _lastUpdateSourceKind;
-        set
-        {
-            if (value == _lastUpdateSourceKind) return;
-            _lastUpdateSourceKind = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public string UpdateReleaseInfo
-    {
-        get => _updateReleaseInfo;
-        set
-        {
-            if (value == _updateReleaseInfo) return;
-            _updateReleaseInfo = value;
-            OnPropertyChanged();
-        }
-    }
-
-
-    public string UpdateDownloadUrl
-    {
-        get => _updateDownloadUrl;
-        set
-        {
-            if (value == _updateDownloadUrl) return;
-            _updateDownloadUrl = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public Version UpdateVersion
-    {
-        get => _updateVersion;
-        set
-        {
-            if (Equals(value, _updateVersion)) return;
-            _updateVersion = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public string UpdateArtifactHash
-    {
-        get => _updateArtifactHash;
-        set
-        {
-            if (value == _updateArtifactHash) return;
-            _updateArtifactHash = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public string SelectedUpdateMirrorV2
-    {
-        get => _selectedUpdateMirrorV2;
-        set
-        {
-            if (value == _selectedUpdateMirrorV2) return;
-            _selectedUpdateMirrorV2 = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public string SelectedUpdateChannelV2
-    {
-        get => _selectedUpdateChannelV2;
-        set
-        {
-            if (value == _selectedUpdateChannelV2) return;
-            _selectedUpdateChannelV2 = value;
             OnPropertyChanged();
         }
     }
@@ -2018,65 +1856,6 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
         {
             if (value == _autoBackupIntervalDays) return;
             _autoBackupIntervalDays = value;
-            OnPropertyChanged();
-        }
-    }
-
-    #endregion
-
-    #region Plugins
-
-    public ObservableDictionary<string, string> OfficialIndexMirrors
-    {
-        get => _officialIndexMirrors;
-        set
-        {
-            if (Equals(value, _officialIndexMirrors)) return;
-            _officialIndexMirrors = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public string OfficialSelectedMirror
-    {
-        get => _officialSelectedMirror;
-        set
-        {
-            if (value == _officialSelectedMirror) return;
-            _officialSelectedMirror = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public ObservableCollection<PluginIndexInfo> PluginIndexes
-    {
-        get => _pluginIndexes;
-        set
-        {
-            if (Equals(value, _pluginIndexes)) return;
-            _pluginIndexes = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public DateTime LastRefreshPluginSourceTime
-    {
-        get => _lastRefreshPluginSourceTime;
-        set
-        {
-            if (value.Equals(_lastRefreshPluginSourceTime)) return;
-            _lastRefreshPluginSourceTime = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public bool IsPluginMarketWarningVisible
-    {
-        get => _isPluginMarketWarningVisible;
-        set
-        {
-            if (value == _isPluginMarketWarningVisible) return;
-            _isPluginMarketWarningVisible = value;
             OnPropertyChanged();
         }
     }

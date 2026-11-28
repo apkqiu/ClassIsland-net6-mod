@@ -47,7 +47,7 @@ public class LessonsService : ObservableRecipient, ILessonsService
         get;
     } = new(DispatcherPriority.Render)
     {
-        Interval = TimeSpan.FromMilliseconds(50)
+        Interval = TimeSpan.FromMilliseconds(100)
     };
 
     public event EventHandler? PreMainTimerTicked;

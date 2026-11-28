@@ -1,12 +1,13 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="clr-namespace:ClassIsland.Controls"
-                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-                    xmlns:ci="http://classisland.tech/schemas/xaml/core"
-                    xmlns:classIsland="clr-namespace:ClassIsland"
-                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+    xmlns:classIsland="clr-namespace:ClassIsland"
+    xmlns:controls="clr-namespace:ClassIsland.Controls"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/Assets/Fonts/Fonts.xaml"/>
+        <ResourceDictionary Source="/Assets/Fonts/Fonts.xaml" />
         <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml" />
     </ResourceDictionary.MergedDictionaries>
     <ci:InvertBooleanAndToVisibilityMultiConverter x:Key="InvertBooleanAndToVisibilityMultiConverter" />
@@ -14,34 +15,34 @@
     <!--#region StoryBoards-->
     <Storyboard x:Key="OverlayMaskIn">
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="OverlayMask" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="-60"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="-60" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <QuinticEase EasingMode="EaseOut"/>
+                    <QuinticEase EasingMode="EaseOut" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="OverlayMaskContent" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <PowerEase EasingMode="EaseIn"/>
+                    <PowerEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RootDropShadowEffect" Storyboard.TargetProperty="Opacity">
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.7">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GridOverlay" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <QuinticEase EasingMode="EaseOut"/>
+                    <QuinticEase EasingMode="EaseOut" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
@@ -50,66 +51,66 @@
                 <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1"/>
             </DoubleAnimationUsingKeyFrames>-->
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BackgroundBorderOverlayMask" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="-60"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="-60" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <QuinticEase EasingMode="EaseOut"/>
+                    <QuinticEase EasingMode="EaseOut" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
     </Storyboard>
     <Storyboard x:Key="OverlayMaskOut">
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GridContentRoot" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GridOverlay" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="1"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="1" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1" />
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="OverlayMask" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="60">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RootDropShadowEffect" Storyboard.TargetProperty="Opacity">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.7"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.7" />
             <!--<EasingDoubleKeyFrame KeyTime="00:00:00.1" Value="0.7"/>-->
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="OverlayMaskContent" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0" />
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BackgroundBorderOverlayMask" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="60">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
     </Storyboard>
     <Storyboard x:Key="OverlayOut">
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GridContentRoot" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
             <!--<EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0"/>-->
-            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1" />
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GridOverlay" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.1" Value="1"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.1" Value="1" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
@@ -118,7 +119,7 @@
             <!--<EasingDoubleKeyFrame KeyTime="00:00:00.1" Value="0.7"/>-->
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
@@ -133,37 +134,37 @@
     </Storyboard>
     <Storyboard x:Key="OverlayMaskOutDirect">
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GridContentRoot" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1" />
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GridOverlay" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CubicEase EasingMode="EaseOut"/>
+                    <CubicEase EasingMode="EaseOut" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RootDropShadowEffect" Storyboard.TargetProperty="Opacity">
-            <EasingDoubleKeyFrame KeyTime="00:00:00.0000000" Value="0.7"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00.0000000" Value="0.7" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="OverlayMask" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="60">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="OverlayMaskContent" Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
-            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
+            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0" />
         </DoubleAnimationUsingKeyFrames>
         <!--<DoubleAnimationUsingKeyFrames Storyboard.TargetName="BackgroundBorderOverlay" Storyboard.TargetProperty="(UIElement.Opacity)">
                 <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
@@ -174,10 +175,10 @@
                 </EasingDoubleKeyFrame>
             </DoubleAnimationUsingKeyFrames>-->
         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BackgroundBorderOverlayMask" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="60">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
@@ -185,56 +186,48 @@
 
     <Storyboard x:Key="WindowMouseIn">
         <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.1500000" Value="0.05">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseOut"/>
+                    <CircleEase EasingMode="EaseOut" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
     </Storyboard>
     <Storyboard x:Key="WindowMouseOut">
         <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)">
-            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.05"/>
+            <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.05" />
             <EasingDoubleKeyFrame KeyTime="00:00:00.1500000" Value="1">
                 <EasingDoubleKeyFrame.EasingFunction>
-                    <CircleEase EasingMode="EaseIn"/>
+                    <CircleEase EasingMode="EaseIn" />
                 </EasingDoubleKeyFrame.EasingFunction>
             </EasingDoubleKeyFrame>
         </DoubleAnimationUsingKeyFrames>
     </Storyboard>
     <ci:IntToStringConverter x:Key="IntToStringConverter" />
     <ci:MiniInfoGuidToMiniInfoProviderElementMultiConverter x:Key="MiniInfoGuidToMiniInfoProviderElementConverter" />
-    <ci:BooleanAndToVisibilityMultiConverter x:Key="BooleanAndToVisibilityMultiConverter"/>
+    <ci:BooleanAndToVisibilityMultiConverter x:Key="BooleanAndToVisibilityMultiConverter" />
     <!--#endregion 1-->
 
-    <Style TargetType="FrameworkElement" x:Key="DockingStyle">
-        <Style.Resources>
-            
-        </Style.Resources>
+    <Style x:Key="DockingStyle" TargetType="FrameworkElement">
+        <Style.Resources />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                         Value="0">
+            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}" Value="0">
                 <Setter Property="HorizontalAlignment" Value="Left" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                         Value="1">
+            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}" Value="1">
                 <Setter Property="HorizontalAlignment" Value="Center" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                         Value="2">
+            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}" Value="2">
                 <Setter Property="HorizontalAlignment" Value="Right" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                         Value="3">
+            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}" Value="3">
                 <Setter Property="HorizontalAlignment" Value="Left" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                         Value="4">
+            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}" Value="4">
                 <Setter Property="HorizontalAlignment" Value="Center" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                         Value="5">
+            <DataTrigger Binding="{Binding WindowDockingLocation, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}" Value="5">
                 <Setter Property="HorizontalAlignment" Value="Right" />
             </DataTrigger>
         </Style.Triggers>
@@ -243,11 +236,48 @@
     <ci:WidthDoubleToRectConverter x:Key="WidthDoubleToRectConverter" />
 
     <ci:ColorToColorPickerBrushConverter x:Key="ColorToColorPickerBrushConverter" />
-    <Style TargetType="Border" x:Key="BackgroundBorderStyle" BasedOn="{StaticResource DockingStyle}">
+    <ci:DoubleToCornerRadiusConverter x:Key="DoubleToCornerRadiusConverter" />
+
+    <!--  分裂岛模式下每个顶级组件自己的背景  -->
+    <Style x:Key="MainWindowSplitIslandBackgroundStyle" TargetType="controls:SplitIslandBackground">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesignPaper}" />
+        <Setter
+            Property="CornerRadius"
+            Value="{Binding ViewModel.Settings.RadiusX, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}, Converter={StaticResource DoubleToCornerRadiusConverter}}" />
+        <Setter
+            Property="Opacity"
+            Value="{Binding ViewModel.Settings.Opacity, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding ViewModel.Settings.IsCustomBackgroundColorEnabled, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" Value="True">
+                <Setter
+                    Property="Background"
+                    Value="{Binding ViewModel.Settings.BackgroundColor, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}, Converter={StaticResource ColorToColorPickerBrushConverter}}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style
+        x:Key="BackgroundBorderStyle"
+        BasedOn="{StaticResource DockingStyle}"
+        TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource MaterialDesignPaper}" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding ViewModel.Settings.IsCustomBackgroundColorEnabled, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" Value="True">
-                <Setter Property="Background" Value="{Binding ViewModel.Settings.BackgroundColor, Converter={StaticResource ColorToColorPickerBrushConverter}, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}"/>
+                <Setter Property="Background" Value="{Binding ViewModel.Settings.BackgroundColor, Converter={StaticResource ColorToColorPickerBrushConverter}, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style
+        x:Key="LineBackgroundBorderStyle"
+        BasedOn="{StaticResource BackgroundBorderStyle}"
+        TargetType="Border">
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding ViewModel.Settings.IsSplitIslandEnabled, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" Value="False">
+                <Setter Property="Visibility" Value="Visible" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding ViewModel.IsOverlayOpened, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" Value="True">
+                <Setter Property="Visibility" Value="Visible" />
             </DataTrigger>
         </Style.Triggers>
     </Style>
@@ -256,51 +286,83 @@
     <ControlTemplate x:Key="MainWindowLineFullControlTemplate">
         <Grid>
             <Grid.Effect>
-                <DropShadowEffect BlurRadius="8" Direction="0" 
-                                  ShadowDepth="0" Opacity="0"
-                                  x:Name="RootDropShadowEffect"
-                                  Color="Black"/>
+                <DropShadowEffect
+                    x:Name="RootDropShadowEffect"
+                    BlurRadius="8"
+                    Direction="0"
+                    Opacity="0"
+                    ShadowDepth="0"
+                    Color="Black" />
             </Grid.Effect>
-            <Grid
-                ClipToBounds="True"
-                Style="{StaticResource DockingStyle}">
+            <Grid ClipToBounds="True" Style="{StaticResource DockingStyle}">
                 <Grid.Clip>
                     <MultiBinding Converter="{StaticResource WidthDoubleToRectConverter}">
-                        <Binding Path="BackgroundWidth" Mode="OneWay"
-                                 RelativeSource="{RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}" />
-                        <Binding Path="ActualWidth" Mode="OneWay" RelativeSource="{RelativeSource Self}" />
-                        <Binding Path="ActualHeight" Mode="OneWay" RelativeSource="{RelativeSource Self}" />
-                        <Binding Path="ViewModel.Settings.WindowDockingLocation" Mode="OneWay"
-                                 RelativeSource="{RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}" />
-                        <Binding Path="ViewModel.Settings.RadiusX" Mode="OneWay"
-                                 RelativeSource="{RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}" />
-                        <Binding Path="ViewModel.Settings.RadiusX" Mode="OneWay"
-                                 RelativeSource="{RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="BackgroundWidth"
+                            RelativeSource="{RelativeSource FindAncestor,
+                                                            AncestorType=controls:MainWindowLine}" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="ActualWidth"
+                            RelativeSource="{RelativeSource Self}" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="ActualHeight"
+                            RelativeSource="{RelativeSource Self}" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="ViewModel.Settings.WindowDockingLocation"
+                            RelativeSource="{RelativeSource FindAncestor,
+                                                            AncestorType=classIsland:MainWindow}" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="ViewModel.Settings.RadiusX"
+                            RelativeSource="{RelativeSource FindAncestor,
+                                                            AncestorType=classIsland:MainWindow}" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="ViewModel.Settings.RadiusX"
+                            RelativeSource="{RelativeSource FindAncestor,
+                                                            AncestorType=classIsland:MainWindow}" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="ViewModel.IsOverlayOpened"
+                            RelativeSource="{RelativeSource FindAncestor,
+                                                            AncestorType=classIsland:MainWindow}" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="ViewModel.Settings.IsSplitIslandEnabled"
+                            RelativeSource="{RelativeSource FindAncestor,
+                                                            AncestorType=classIsland:MainWindow}" />
                     </MultiBinding>
                 </Grid.Clip>
-                <!-- Background -->
-                <Border x:Name="BackgroundBorder"
-                        Style="{StaticResource BackgroundBorderStyle}"
-                        Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                        Opacity="{Binding ViewModel.Settings.Opacity, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}"
-                        SnapsToDevicePixels="True"
-                        Height="{DynamicResource IslandContainerHeight}" />
-                <Border x:Name="BackgroundBorderOverlay"
-                        Style="{StaticResource BackgroundBorderStyle}"
-                        Width="{Binding ActualWidth, ElementName=BackgroundBorder, Mode=OneWay}"
-                        Opacity="0"
-                        SnapsToDevicePixels="True"
-                        Height="{DynamicResource IslandContainerHeight}">
-                </Border>
-                <Grid
-                    Style="{StaticResource DockingStyle}"
+                <!--  Background  -->
+                <Border
+                    x:Name="BackgroundBorder"
                     Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
                     Height="{DynamicResource IslandContainerHeight}"
+                    Opacity="{Binding ViewModel.Settings.Opacity, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}"
                     SnapsToDevicePixels="True"
-                    ClipToBounds="True">
-                    <materialDesign:ColorZone x:Name="BackgroundBorderOverlayMask" Mode="PrimaryMid"
-                                              VerticalAlignment="Stretch"
-                                              RenderTransformOrigin="0.5,0.5">
+                    Style="{StaticResource LineBackgroundBorderStyle}" />
+                <Border
+                    x:Name="BackgroundBorderOverlay"
+                    Width="{Binding ActualWidth, ElementName=BackgroundBorder, Mode=OneWay}"
+                    Height="{DynamicResource IslandContainerHeight}"
+                    Opacity="0"
+                    SnapsToDevicePixels="True"
+                    Style="{StaticResource BackgroundBorderStyle}" />
+                <Grid
+                    Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
+                    Height="{DynamicResource IslandContainerHeight}"
+                    ClipToBounds="True"
+                    SnapsToDevicePixels="True"
+                    Style="{StaticResource DockingStyle}">
+                    <materialDesign:ColorZone
+                        x:Name="BackgroundBorderOverlayMask"
+                        VerticalAlignment="Stretch"
+                        Mode="PrimaryMid"
+                        RenderTransformOrigin="0.5,0.5">
                         <materialDesign:ColorZone.RenderTransform>
                             <TransformGroup>
                                 <ScaleTransform />
@@ -312,47 +374,70 @@
                     </materialDesign:ColorZone>
                 </Grid>
 
-                <Grid x:Name="PART_GridWrapper" ClipToBounds="True"
-                      Height="{DynamicResource IslandContainerHeight}"
-                      SnapsToDevicePixels="True"
-                      Style="{StaticResource DockingStyle}">
+                <Grid
+                    x:Name="PART_GridWrapper"
+                    Height="{DynamicResource IslandContainerHeight}"
+                    ClipToBounds="True"
+                    SnapsToDevicePixels="True"
+                    Style="{StaticResource DockingStyle}">
 
-                    <Grid Height="{DynamicResource IslandContainerHeight}"
-                          x:Name="GridContentRoot"
-                          Margin="12 0">
-                        <ContentPresenter
-                            Content="{Binding Content, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}" />
+                    <Grid
+                        x:Name="GridContentRoot"
+                        Height="{DynamicResource IslandContainerHeight}">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Margin" Value="0" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ViewModel.Settings.IsSplitIslandEnabled, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" Value="False">
+                                        <Setter Property="Margin" Value="12,0" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <ContentPresenter Content="{Binding Content, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}" />
                     </Grid>
 
-                    <!-- Overlay View -->
-                    <Grid x:Name="GridOverlay"
-                          SnapsToDevicePixels="True"
-                          ClipToBounds="True">
-                        <Border CornerRadius="20"
-                                ClipToBounds="True">
+                    <!--  Overlay View  -->
+                    <Grid
+                        x:Name="GridOverlay"
+                        ClipToBounds="True"
+                        SnapsToDevicePixels="True">
+                        <Border ClipToBounds="True" CornerRadius="20">
+                            <Grid>
 
-                            <ProgressBar VerticalAlignment="Stretch"
-                                         Maximum="1"
-                                         Value="{Binding NotificationProgressBarValue, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}"
-                                         x:Name="OverlayTimeProgressBar"
-                                         materialDesign:TransitionAssist.DisableTransitions="True"
-                                         Height="{Binding Height, ElementName=PART_GridWrapper}"
-                                         Foreground="{DynamicResource MaterialDesignBody}"
-                                         Background="Transparent"
-                                         BorderBrush="Transparent"
-                                         Opacity="0.16">
-                            </ProgressBar>
+                                <ProgressBar
+                                    VerticalAlignment="Bottom"
+                                    materialDesign:TransitionAssist.DisableTransitions="True"
+                                    Background="{DynamicResource PrimaryHueDarkBrush}"
+                                    BorderThickness="0"
+                                    Foreground="{DynamicResource PrimaryHueLightBrush}"
+                                    Maximum="1"
+                                    Value="{Binding NotificationProgressBarValue, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" />
+                                <ProgressBar
+                                    x:Name="OverlayTimeProgressBar"
+                                    Height="{Binding Height, ElementName=PART_GridWrapper}"
+                                    VerticalAlignment="Stretch"
+                                    materialDesign:TransitionAssist.DisableTransitions="True"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    Foreground="{DynamicResource MaterialDesignBody}"
+                                    Maximum="1"
+                                    Opacity="0.16"
+                                    Value="{Binding NotificationProgressBarValue, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" />
+                            </Grid>
                         </Border>
-                        <ContentPresenter
-                            Content="{Binding ViewModel.CurrentOverlayElement, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" />
+                        <ContentPresenter Content="{Binding ViewModel.CurrentOverlayElement, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" />
 
                     </Grid>
 
-                    <!-- Mask -->
-                    <materialDesign:ColorZone x:Name="OverlayMask" Mode="PrimaryMid" HorizontalAlignment="Stretch"
-                                              VerticalAlignment="Stretch"
-                                              RenderTransformOrigin="0.5,0.5"
-                                              SnapsToDevicePixels="True">
+                    <!--  Mask  -->
+                    <materialDesign:ColorZone
+                        x:Name="OverlayMask"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Mode="PrimaryMid"
+                        RenderTransformOrigin="0.5,0.5"
+                        SnapsToDevicePixels="True">
                         <materialDesign:ColorZone.RenderTransform>
                             <TransformGroup>
                                 <ScaleTransform />
@@ -361,50 +446,87 @@
                                 <TranslateTransform Y="-50" />
                             </TransformGroup>
                         </materialDesign:ColorZone.RenderTransform>
-                        <ContentPresenter x:Name="OverlayMaskContent"
-                                          Content="{Binding ViewModel.CurrentMaskElement, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" />
+                        <ContentPresenter x:Name="OverlayMaskContent" Content="{Binding ViewModel.CurrentMaskElement, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" />
                     </materialDesign:ColorZone>
                 </Grid>
             </Grid>
         </Grid>
     </ControlTemplate>
     <ControlTemplate x:Key="MainWindowLineMinControlTemplate">
-        <Grid
-            ClipToBounds="True"
-            Style="{StaticResource DockingStyle}">
+        <Grid ClipToBounds="True" Style="{StaticResource DockingStyle}">
             <Grid.Clip>
                 <MultiBinding Converter="{StaticResource WidthDoubleToRectConverter}">
-                    <Binding Path="BackgroundWidth" Mode="OneWay"
-                             RelativeSource="{RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}" />
-                    <Binding Path="ActualWidth" Mode="OneWay" RelativeSource="{RelativeSource Self}" />
-                    <Binding Path="ActualHeight" Mode="OneWay" RelativeSource="{RelativeSource Self}" />
-                    <Binding Path="ViewModel.Settings.WindowDockingLocation" Mode="OneWay"
-                             RelativeSource="{RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}" />
-                    <Binding Path="ViewModel.Settings.RadiusX" Mode="OneWay"
-                             RelativeSource="{RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}" />
-                    <Binding Path="ViewModel.Settings.RadiusX" Mode="OneWay"
-                             RelativeSource="{RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}" />
+                    <Binding
+                        Mode="OneWay"
+                        Path="BackgroundWidth"
+                        RelativeSource="{RelativeSource FindAncestor,
+                                                        AncestorType=controls:MainWindowLine}" />
+                    <Binding
+                        Mode="OneWay"
+                        Path="ActualWidth"
+                        RelativeSource="{RelativeSource Self}" />
+                    <Binding
+                        Mode="OneWay"
+                        Path="ActualHeight"
+                        RelativeSource="{RelativeSource Self}" />
+                    <Binding
+                        Mode="OneWay"
+                        Path="ViewModel.Settings.WindowDockingLocation"
+                        RelativeSource="{RelativeSource FindAncestor,
+                                                        AncestorType=classIsland:MainWindow}" />
+                    <Binding
+                        Mode="OneWay"
+                        Path="ViewModel.Settings.RadiusX"
+                        RelativeSource="{RelativeSource FindAncestor,
+                                                        AncestorType=classIsland:MainWindow}" />
+                    <Binding
+                        Mode="OneWay"
+                        Path="ViewModel.Settings.RadiusX"
+                        RelativeSource="{RelativeSource FindAncestor,
+                                                        AncestorType=classIsland:MainWindow}" />
+                    <Binding
+                        Mode="OneWay"
+                        Path="ViewModel.IsOverlayOpened"
+                        RelativeSource="{RelativeSource FindAncestor,
+                                                        AncestorType=classIsland:MainWindow}" />
+                    <Binding
+                        Mode="OneWay"
+                        Path="ViewModel.Settings.IsSplitIslandEnabled"
+                        RelativeSource="{RelativeSource FindAncestor,
+                                                        AncestorType=classIsland:MainWindow}" />
                 </MultiBinding>
             </Grid.Clip>
-            <!-- Background -->
-            <Border x:Name="BackgroundBorder"
-                    Style="{StaticResource BackgroundBorderStyle}"
-                    Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                    Opacity="{Binding ViewModel.Settings.Opacity, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}"
-                    SnapsToDevicePixels="True"
-                    Height="{DynamicResource IslandContainerHeight}" />
+            <!--  Background  -->
+            <Border
+                x:Name="BackgroundBorder"
+                Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
+                Height="{DynamicResource IslandContainerHeight}"
+                Opacity="{Binding ViewModel.Settings.Opacity, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}"
+                SnapsToDevicePixels="True"
+                Style="{StaticResource LineBackgroundBorderStyle}" />
 
 
-            <Grid x:Name="PART_GridWrapper" ClipToBounds="True"
-                  Height="{DynamicResource IslandContainerHeight}"
-                  SnapsToDevicePixels="True"
-                  Style="{StaticResource DockingStyle}">
+            <Grid
+                x:Name="PART_GridWrapper"
+                Height="{DynamicResource IslandContainerHeight}"
+                ClipToBounds="True"
+                SnapsToDevicePixels="True"
+                Style="{StaticResource DockingStyle}">
 
-                <Grid Height="{DynamicResource IslandContainerHeight}"
-                      x:Name="GridContentRoot"
-                      Margin="12 0">
-                    <ContentPresenter
-                        Content="{Binding Content, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}" />
+                <Grid
+                    x:Name="GridContentRoot"
+                    Height="{DynamicResource IslandContainerHeight}">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Margin" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ViewModel.Settings.IsSplitIslandEnabled, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=classIsland:MainWindow}}" Value="False">
+                                    <Setter Property="Margin" Value="12,0" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <ContentPresenter Content="{Binding Content, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}" />
                 </Grid>
             </Grid>
         </Grid>
@@ -412,109 +534,106 @@
     <ci:DoubleToThicknessMultiConverter x:Key="DoubleToThicknessMultiConverter" />
     <Style x:Key="MainWindowLineBaseStyle" TargetType="controls:MainWindowLine">
         <Style.Triggers>
-            <!-- 鼠标移入 -->
+            <!--  鼠标移入  -->
             <Trigger Property="IsLineFaded" Value="True">
                 <Trigger.EnterActions>
-                    <BeginStoryboard Storyboard="{StaticResource WindowMouseIn}" Name="WindowMouseIn"/>
+                    <BeginStoryboard Name="WindowMouseIn" Storyboard="{StaticResource WindowMouseIn}" />
                 </Trigger.EnterActions>
                 <Trigger.ExitActions>
-                    <BeginStoryboard Storyboard="{StaticResource WindowMouseOut}" Name="WindowMouseOut"/>
+                    <BeginStoryboard Name="WindowMouseOut" Storyboard="{StaticResource WindowMouseOut}" />
                 </Trigger.ExitActions>
             </Trigger>
             <Trigger Property="IsMainLine" Value="False">
-                <Setter Property="Template" Value="{StaticResource MainWindowLineMinControlTemplate}"/>
-                <Setter Property="Visibility" Value="{Binding IsAllComponentsHid, RelativeSource={RelativeSource Self}, Converter={StaticResource InverseBoolToVisConverter}}"/>
+                <Setter Property="Template" Value="{StaticResource MainWindowLineMinControlTemplate}" />
+                <Setter Property="Visibility" Value="{Binding IsAllComponentsHid, RelativeSource={RelativeSource Self}, Converter={StaticResource InverseBoolToVisConverter}}" />
             </Trigger>
 
-            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}"
-                         Value="0">
+            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" Value="0">
                 <Setter Property="Margin">
                     <Setter.Value>
                         <MultiBinding Converter="{StaticResource DoubleToThicknessMultiConverter}">
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin"  RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}"/>
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin" RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}" />
                         </MultiBinding>
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}"
-                         Value="1">
+            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" Value="1">
                 <Setter Property="Margin">
                     <Setter.Value>
                         <MultiBinding Converter="{StaticResource DoubleToThicknessMultiConverter}">
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin"  RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}"/>
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin" RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}" />
                         </MultiBinding>
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}"
-                         Value="2">
+            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" Value="2">
                 <Setter Property="Margin">
                     <Setter.Value>
                         <MultiBinding Converter="{StaticResource DoubleToThicknessMultiConverter}">
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin"  RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}"/>
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin" RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}" />
                         </MultiBinding>
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}"
-                         Value="3">
+            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" Value="3">
                 <Setter Property="Margin">
                     <Setter.Value>
                         <MultiBinding Converter="{StaticResource DoubleToThicknessMultiConverter}">
-                            <Binding Source="{x:Null}"/>
-                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin"  RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
+                            <Binding Source="{x:Null}" />
+                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin" RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
                         </MultiBinding>
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}"
-                         Value="4">
+            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" Value="4">
                 <Setter Property="Margin">
                     <Setter.Value>
                         <MultiBinding Converter="{StaticResource DoubleToThicknessMultiConverter}">
-                            <Binding Source="{x:Null}"/>
-                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin"  RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
+                            <Binding Source="{x:Null}" />
+                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin" RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
                         </MultiBinding>
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}"
-                         Value="5">
+            <DataTrigger Binding="{Binding ViewModel.Settings.WindowDockingLocation, RelativeSource={RelativeSource AncestorType=classIsland:MainWindow}}" Value="5">
                 <Setter Property="Margin">
                     <Setter.Value>
                         <MultiBinding Converter="{StaticResource DoubleToThicknessMultiConverter}">
-                            <Binding Source="{x:Null}"/>
-                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin"  RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}"/>
-                            <Binding Source="{x:Null}"/>
-                            <Binding Source="{x:Null}"/>
+                            <Binding Source="{x:Null}" />
+                            <Binding Path="ViewModel.Settings.MainWindowLineVerticalMargin" RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}" />
+                            <Binding Source="{x:Null}" />
+                            <Binding Source="{x:Null}" />
                         </MultiBinding>
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
         </Style.Triggers>
-        <Setter Property="Template" Value="{StaticResource MainWindowLineFullControlTemplate}"/>
+        <Setter Property="Template" Value="{StaticResource MainWindowLineFullControlTemplate}" />
         <Setter Property="Visibility">
             <Setter.Value>
                 <MultiBinding Converter="{StaticResource InvertBooleanAndToVisibilityMultiConverter}">
                     <Binding Path="IsAllComponentsHid" RelativeSource="{RelativeSource Self}" />
-                    <Binding Path="ViewModel.IsOverlayOpened" RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}" Converter="{StaticResource InvertBooleanConverter}"/>
+                    <Binding
+                        Converter="{StaticResource InvertBooleanConverter}"
+                        Path="ViewModel.IsOverlayOpened"
+                        RelativeSource="{RelativeSource AncestorType=classIsland:MainWindow}" />
                 </MultiBinding>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <Style TargetType="controls:MainWindowLine" BasedOn="{StaticResource MainWindowLineBaseStyle}"/>
+    <Style BasedOn="{StaticResource MainWindowLineBaseStyle}" TargetType="controls:MainWindowLine" />
 </ResourceDictionary>

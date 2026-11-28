@@ -72,8 +72,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Abstractions\Services\Metadata\" />
     <Folder Include="Controls\StickerControl\" />
+    <Folder Include="Enums\Metadata\" />
     <Folder Include="Enums\Updating\" />
+    <Folder Include="Models\Metadata\" />
     <Folder Include="Properties\" />
     <Folder Include="Commands\" />
   </ItemGroup>

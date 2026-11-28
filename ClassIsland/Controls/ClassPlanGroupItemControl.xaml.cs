@@ -1,22 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using ClassIsland.Core.Abstractions.Services;
-using ClassIsland.Core.Abstractions.Services.Management;
-using ClassIsland.Services;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Models.Profile;
 using ClassIsland.Views;
@@ -44,11 +33,8 @@ public sealed partial class ClassPlanGroupItemControl : UserControl, INotifyProp
             if (o is not ClassPlanGroupItemControl control) 
                 return;
             var key = control.Key;
-            var policy = IAppHost.GetService<IManagementService>().Policy;
             control.IsProtected = key == ClassPlanGroup.DefaultGroupGuid.ToString() ||
-                                  key == ClassPlanGroup.GlobalGroupGuid.ToString() ||
-                                  policy.DisableProfileEditing ||
-                                  policy.DisableProfileClassPlanEditing;
+                                  key == ClassPlanGroup.GlobalGroupGuid.ToString();
         }));
 
     private bool _isRenaming = false;

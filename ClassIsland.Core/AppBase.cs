@@ -96,5 +96,5 @@ public abstract class AppBase : Application, IAppHost
     /// 应用长版本号
     /// </summary>
     public static string AppVersionLong =>
-        $"{AppVersion}-{AppCodeName}-{ThisAssembly.Git.Commit}({ThisAssembly.Git.Branch}) (Core {IAppHost.CoreVersion})";
+        $"{AppVersion}-{AppCodeName}-modified by BlueBerry (Core {IAppHost.CoreVersion})";
 }

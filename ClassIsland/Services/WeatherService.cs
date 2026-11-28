@@ -1,12 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Threading;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Models.Ruleset;
 using ClassIsland.Core.Models.Weather;
@@ -15,6 +6,17 @@ using ClassIsland.Models;
 using ClassIsland.Models.Rules;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Threading;
 
 namespace ClassIsland.Services;
 
@@ -31,7 +33,7 @@ public class WeatherService : IHostedService, IWeatherService
 
     private DispatcherTimer UpdateTimer { get; } = new()
     {
-        Interval = TimeSpan.FromMinutes(5)
+        Interval = TimeSpan.FromMinutes(1)
     };
 
     public bool IsWeatherRefreshed { get; set; } = false;
@@ -194,4 +196,30 @@ public class WeatherService : IHostedService, IWeatherService
     public async Task StopAsync(CancellationToken cancellationToken)
     {
     }
+}
+
+public class WeatherCodeToNameConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var (from, to) = value switch
+        {
+            string s => (s, s),
+            RangedValue r => (r.From, r.To),
+            int i => (i.ToString(CultureInfo.InvariantCulture), i.ToString(CultureInfo.InvariantCulture)),
+            _ => (null, null)
+        };
+
+        if (string.IsNullOrEmpty(from)) return string.Empty;
+
+        var svc = App.GetService<IWeatherService>();
+        var textFrom = svc.GetWeatherTextByCode(from);
+
+        return from == to
+            ? textFrom
+            : textFrom + "转" + svc.GetWeatherTextByCode(to);
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        => throw new NotSupportedException();
 }

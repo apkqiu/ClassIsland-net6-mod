@@ -9,7 +9,6 @@ using System.Windows.Media.Imaging;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.WindowsAndMessaging;
-using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Enums;
 using ClassIsland.Core.Helpers.Native;
 using ClassIsland.Shared;
@@ -104,8 +103,6 @@ public partial class CommonDialog : MyWindow, INotifyPropertyChanged
         DataContext = this;
         InitializeComponent();
     }
-
-    private static bool IsEasterEggDisabled => IAppHost.TryGetService<IManagementService>()?.Policy.DisableEasterEggs == true;
 
     protected override void OnContentRendered(EventArgs e)
     {

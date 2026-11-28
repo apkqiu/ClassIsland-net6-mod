@@ -20,7 +20,6 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
-using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Controls.CommonDialog;
@@ -46,7 +45,6 @@ public partial class DebugPage : SettingsPageBase
 {
     public SettingsService SettingsService { get; }
 
-    public IManagementService ManagementService { get; }
 
     public ConsoleService ConsoleService { get; }
 
@@ -58,12 +56,11 @@ public partial class DebugPage : SettingsPageBase
 
     public DebugPageViewModel ViewModel { get; } = new();
 
-    public DebugPage(SettingsService settingsService, IManagementService managementService, ConsoleService consoleService, ILessonsService lessonsService, IProfileAnalyzeService profileAnalyzeService)
+    public DebugPage(SettingsService settingsService, ConsoleService consoleService, ILessonsService lessonsService, IProfileAnalyzeService profileAnalyzeService)
     {
         InitializeComponent();
         DataContext = this;
         SettingsService = settingsService;
-        ManagementService = managementService;
         ConsoleService = consoleService;
         LessonsService = lessonsService;
         ProfileAnalyzeService = profileAnalyzeService;
@@ -158,7 +155,6 @@ public partial class DebugPage : SettingsPageBase
 
     private void MenuItemShowPluginMarketWarning_OnClick(object sender, RoutedEventArgs e)
     {
-        SettingsService.Settings.IsPluginMarketWarningVisible = true;
     }
 
     private void MenuItemShowAutomationWarning_OnClick(object sender, RoutedEventArgs e)

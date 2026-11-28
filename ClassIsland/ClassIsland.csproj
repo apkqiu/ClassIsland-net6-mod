@@ -81,7 +81,6 @@
         <PackageReference Include="Pastel" Version="4.2.0" />
         <PackageReference Include="PgpCore" Version="6.5.1" />
         <PackageReference Include="RawInput.Sharp" Version="0.1.3" />
-        <PackageReference Include="Sentry" Version="4.9.0" />
         <PackageReference Include="Sentry.Extensions.Logging" Version="4.9.0" />
         <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
         <PackageReference Include="System.CommandLine.Hosting" Version="0.4.0-alpha.22272.1" />
@@ -91,16 +90,7 @@
         <PackageReference Include="WindowsShortcutFactory" Version="1.1.0" />
     </ItemGroup>
     <ItemGroup>
-        <Folder Include="Models\Logging\" />
-        <Folder Include="Models\Native\" />
-        <Folder Include="Models\TimeRules\" />
-        <Folder Include="Enums\" />
         <Folder Include="Models\Ipc\" />
-        <Folder Include="Models\AuthorizeProviderSettings\" />
-        <Folder Include="Services\Metadata\" />
-    </ItemGroup>
-    <ItemGroup>
-        <None Include="..\..\.editorconfig" Link=".editorconfig" />
     </ItemGroup>
     <ItemGroup>
         <Resource Include="Assets\**" />
@@ -120,10 +110,27 @@
 	<PropertyGroup Condition="'$(IsMsix)' == 'true'">
 		<DefineConstants>$(DefineConstants);IsMsix</DefineConstants>
 	</PropertyGroup>
+	<ItemGroup>
+	  <Compile Remove="Enums\**" />
+	  <Compile Remove="Models\Logging\**" />
+	  <Compile Remove="Models\Native\**" />
+	  <Compile Remove="Models\TimeRules\**" />
+	  <EmbeddedResource Remove="Enums\**" />
+	  <EmbeddedResource Remove="Models\Logging\**" />
+	  <EmbeddedResource Remove="Models\Native\**" />
+	  <EmbeddedResource Remove="Models\TimeRules\**" />
+	  <None Remove="Enums\**" />
+	  <None Remove="Models\Logging\**" />
+	  <None Remove="Models\Native\**" />
+	  <None Remove="Models\TimeRules\**" />
+	  <Page Remove="Enums\**" />
+	  <Page Remove="Models\Logging\**" />
+	  <Page Remove="Models\Native\**" />
+	  <Page Remove="Models\TimeRules\**" />
+	</ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\ClassIsland.Core\ClassIsland.Core.csproj" />
         <ProjectReference Include="..\ClassIsland.Shared\ClassIsland.Shared.csproj" />
-        <ProjectReference Include="..\vendors\EdgeTtsSharp\Edge_tts_sharp\Edge_tts_sharp.csproj" />
     </ItemGroup>
 	<ItemGroup>
 		<Page Update="Themes\LightTheme.xaml">

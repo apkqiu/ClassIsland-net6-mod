@@ -13,7 +13,7 @@
       xmlns:controls2="clr-namespace:ClassIsland.Controls"
       xmlns:system="clr-namespace:System;assembly=System.Runtime"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="1600" d:DesignWidth="800"
       Title="关于"
       TextElement.Foreground="{DynamicResource MaterialDesignBody}"
       Background="{DynamicResource MaterialDesignPaper}"
@@ -38,203 +38,6 @@
                 <Style TargetType="Button" BasedOn="{StaticResource LinkButtonStyle}"/>
             </Style.Resources>
         </Style>
-        <Grid Margin="16" x:Key="ContributorsDrawer" Width="300">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition />
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="贡献人员" Style="{StaticResource MaterialDesignHeadline5TextBlock}" />
-            <TextBlock Grid.Row="1" Margin="0 6 0 0" Text="感谢以下同学为本项目做出的贡献！"/>
-            <Button Grid.Row="2" HorizontalAlignment="Left" 
-                    Click="ButtonRefreshContributors_OnClick"
-                    Margin="0 2 0 0"
-                    Style="{StaticResource MaterialDesignFlatButton}"
-                    materialDesign:ButtonProgressAssist.IsIndeterminate="True"
-                    materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding ViewModel.IsRefreshingContributors}"
-                    IsEnabled="{Binding ViewModel.IsRefreshingContributors, Converter={StaticResource InvertBooleanConverter}}">
-                <controls1:IconText Kind="Refresh" Text="刷新"/>
-            </Button>
-            <ListView Grid.Row="3" Margin="0 2 0 0"
-                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                      ItemsSource="{Binding SettingsService.Settings.ContributorsCache.Contributors}"
-                      materialDesign:ListBoxItemAssist.ShowSelection="False">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Grid Grid.Column="0" VerticalAlignment="Center"
-                                  Width="32" Height="32"
-                                  Margin="0 0 6 0">
-                                <Grid.Clip>
-                                    <RectangleGeometry RadiusX="16" RadiusY="16"
-                                                       Rect="0,0,32,32" />
-                                </Grid.Clip>
-                                <Border Background="{DynamicResource MaterialDesignBody}" Opacity="0.1" />
-                                <Image Source="{Binding AvatarUri}"
-                                       RenderOptions.BitmapScalingMode="HighQuality"
-                                       Width="32" Height="32">
-                                </Image>
-                            </Grid>
-                            <TextBlock Grid.Column="1" TextWrapping="Wrap">
-                                <Run FontSize="15"
-                                     Text="{Binding Name, Mode=OneWay}" />
-                                <LineBreak />
-                                <Run FontSize="11"
-                                     FontWeight="Light"
-                                     Text="{Binding ContributionText, Mode=OneWay}" />
-                            </TextBlock>
-                        </Grid>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-        </Grid>
-
-        <Grid Margin="16" x:Key="ThirdPartyLibs" Width="300">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition />
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="第三方库" Style="{StaticResource MaterialDesignHeadline5TextBlock}" />
-            <ListView Grid.Row="1" Margin="0 6 0 0" HorizontalContentAlignment="Stretch"
-                      VirtualizingPanel.ScrollUnit="Pixel">
-                <ListView.ItemTemplate>
-                    <DataTemplate DataType="{x:Type models:ContributionLabel}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <materialDesign:PackIcon Grid.Row="0" Grid.Column="0"
-                                                     Kind="PackageVariant" VerticalAlignment="Center"
-                                                     Margin="0 0 6 0" />
-                            <TextBlock Grid.Row="0" Grid.Column="1"
-                                       Text="{Binding Title}"
-                                       VerticalAlignment="Center" FontSize="14"
-                                       FontWeight="Bold" TextWrapping="Wrap" />
-                            <TextBlock Grid.Row="1" Grid.Column="1"
-                                       VerticalAlignment="Center" FontSize="14"
-                                       TextWrapping="Wrap" 
-                                       Visibility="{Binding IsSelected, RelativeSource={RelativeSource FindAncestor, AncestorType=ListBoxItem}, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                <commands:NavHyperlink CommandParameter="{Binding Website}"
-                                                       ToolTip="{Binding Website}">
-                                    网站…
-                                </commands:NavHyperlink>
-                            </TextBlock>
-                            <!--<TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Description}"  Margin="0 3 0 0" TextWrapping="Wrap"/>-->
-                        </Grid>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-                <models:ContributionLabel Title=".NET"
-                                          Website="https://github.com/microsoft/dotnet" />
-                <models:ContributionLabel Title="CommunityToolkit.Mvvm"
-                                          Website="https://github.com/CommunityToolkit/dotnet" />
-                <models:ContributionLabel Title="dotnetCampus.Ipc"
-                                          Website="https://github.com/dotnet-campus/dotnetCampus.Ipc" />
-                <models:ContributionLabel Title="Downloader"
-                                          Website="https://github.com/bezzad/Downloader" />
-                <models:ContributionLabel Title="EPPlus"
-                                          Website="https://github.com/EPPlusSoftware/EPPlus" />
-                <models:ContributionLabel Title="Edge_tts_sharp"
-                                          Website="https://github.com/Entity-Now/Edge_tts_sharp" />
-                <models:ContributionLabel Title="gong-wpf-dragdrop"
-                                          Website="https://github.com/punker76/gong-wpf-dragdrop" />
-                <models:ContributionLabel Title="Google.Protobuf"
-                                          Website="https://github.com/protocolbuffers/protobuf" />
-                <models:ContributionLabel Title="Grpc"
-                                          Website="https://github.com/grpc/grpc-dotnet" />
-                <models:ContributionLabel Title="Grpc.Net.Client"
-                                          Website="https://github.com/grpc/grpc-dotnet" />
-                <models:ContributionLabel Title="Grpc.Tools"
-                                          Website="https://github.com/grpc/grpc" />
-                <models:ContributionLabel Title="GuerrillaNtp"
-                                          Website="https://github.com/robertvazan/guerrillantp" />
-                <models:ContributionLabel Title="H.NotifyIcon"
-                                          Website="https://github.com/HavenDV/H.NotifyIcon" />
-                <models:ContributionLabel Title="HarmonyOS Sans"
-                                          Website="https://developer.harmonyos.com/cn/design/resource" />
-                <models:ContributionLabel Title="MaterialDesignInXamlToolkit"
-                                          Website="https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit" />
-                <models:ContributionLabel Title="MdXaml"
-                                          Website="https://github.com/whistyun/MdXaml" />
-                <models:ContributionLabel Title="Microsoft.Data.Sqlite"
-                                          Website="https://github.com/dotnet/efcore" />
-                <models:ContributionLabel Title="Microsoft.Extensions.Hosting"
-                                          Website="https://github.com/dotnet/runtime" />
-                <models:ContributionLabel Title="Microsoft.Windows.CsWin32"
-                                          Website="https://github.com/microsoft/CsWin32" />
-                <models:ContributionLabel Title="NAudio"
-                                          Website="https://github.com/naudio/NAudio" />
-                <models:ContributionLabel Title="Octokit"
-                                          Website="https://github.com/octokit/octokit.net" />
-                <models:ContributionLabel Title="Pastel"
-                                          Website="https://github.com/silkfire/Pastel" />
-                <models:ContributionLabel Title="RawInput.Sharp"
-                                          Website="https://github.com/mfakane/rawinput-sharp" />
-                <models:ContributionLabel Title="Sentry"
-                                          Website="https://github.com/getsentry/sentry-dotnet" />
-                <models:ContributionLabel Title="unvell.ReoGridWPF"
-                                          Website="https://github.com/unvell/ReoGrid" />
-                <models:ContributionLabel Title="VirtualizingWrapPanel"
-                                          Website="https://github.com/sbaeumlisberger/VirtualizingWrapPanel" />
-                <models:ContributionLabel Title="WPF"
-                                          Website="https://github.com/dotnet/Wpf" />
-                <models:ContributionLabel Title="WindowsShortcutFactory"
-                                          Website="https://github.com/gdivis/WindowsShortcutFactory" />
-                <models:ContributionLabel Title="WinowsCommunityToolkit"
-                                          Website="https://github.com/CommunityToolkit/WindowsCommunityToolkit" />
-                <models:ContributionLabel Title="YamlDotNet"
-                                          Website="https://github.com/aaubry/YamlDotNet" />
-            </ListView>
-        </Grid>
-
-        <Grid x:Key="OpenSourceLicense" Margin="16" Height="450" Width="600" MaxHeight="{Binding Height}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="开放源代码许可" Style="{StaticResource MaterialDesignHeadline5TextBlock}" />
-            <TextBox Grid.Row="1" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0 12 0 0"
-                     Padding="8" Text="{Binding ViewModel.License, Mode=OneWay}" IsReadOnly="True"
-                     VerticalScrollBarVisibility="Auto" FontFamily="Consolas" />
-            <Button Grid.Row="2" Style="{StaticResource MaterialDesignFlatButton}" Content="确定"
-                    IsDefault="True"
-                    HorizontalAlignment="Right" Margin="0 8 0 0"
-                    Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}">
-
-            </Button>
-        </Grid>
-
-        <Grid x:Key="DiagnosticInfoDialog" Margin="16" Height="400" Width="550" MaxHeight="{Binding Height}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="诊断信息" Style="{StaticResource MaterialDesignHeadline5TextBlock}" />
-            <TextBox Grid.Row="1" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0 12 0 0"
-                     Padding="8" Text="{Binding ViewModel.DiagnosticInfo, Mode=OneWay}" IsReadOnly="True"
-                     VerticalContentAlignment="Top"
-                     VerticalScrollBarVisibility="Auto" FontFamily="Consolas" />
-            <Button Grid.Row="2" Style="{StaticResource MaterialDesignFlatButton}" Content="确定"
-                    IsDefault="True"
-                    HorizontalAlignment="Right" Margin="0 8 0 0"
-                    Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}">
-
-            </Button>
-        </Grid>
-
     </controls:SettingsPageBase.Resources>
     <ScrollViewer>
         <StackPanel Margin="6" MaxWidth="750">
@@ -243,8 +46,7 @@
                 <materialDesign:Card ClipContent="True">
                     <StackPanel>
                         <materialDesign:Ripple Feedback="{DynamicResource MaterialDesignBody}"
-                                               materialDesign:RippleAssist.RippleOnTop="True"
-                                               MouseDown="AppIcon_OnMouseDown">
+                                               materialDesign:RippleAssist.RippleOnTop="True">
                             <Image Source="/Assets/Banner.png" Stretch="UniformToFill" HorizontalAlignment="Center"
                                    VerticalAlignment="Center" />
                         </materialDesign:Ripple>
@@ -261,67 +63,12 @@
                                     <Run Text="HelloWRC"/>
                                 </TextBlock>
                             </StackPanel>
-                            <!-- Links -->
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right">
-                                <Button Style="{StaticResource MaterialDesignToolForegroundButton}"
-                                        Content="{materialDesign:PackIcon Web, Size=20}"
-                                        Margin="0 0 4 0"
-                                        ToolTip="项目主页"
-                                        Command="{x:Static commands:UriNavigationCommands.UriNavigationCommand}"
-                                        CommandParameter="https://classisland.tech"/>
-                                <Button Style="{StaticResource MaterialDesignToolForegroundButton}"
-                                        Content="{materialDesign:PackIcon BookOpenVariant, Size=20}"
-                                        Margin="0 0 4 0"
-                                        ToolTip="文档"
-                                        Command="{x:Static commands:UriNavigationCommands.UriNavigationCommand}"
-                                        CommandParameter="https://docs.classisland.tech"/>
-                                <Button Style="{StaticResource MaterialDesignToolForegroundButton}"
-                                        Content="{materialDesign:PackIcon GitHub, Size=20}"
-                                        Margin="0 0 4 0"
-                                        ToolTip="GitHub"
-                                        Command="{x:Static commands:UriNavigationCommands.UriNavigationCommand}"
-                                        CommandParameter="https://github.com/ClassIsland/ClassIsland"/>
-                                <Button Style="{StaticResource MaterialDesignToolForegroundButton}"
-                                        Content="{materialDesign:PackIcon ForumOutline, Size=20}"
-                                        ToolTip="加入社区"
-                                        Command="{x:Static commands:UriNavigationCommands.UriNavigationCommand}"
-                                        CommandParameter="https://docs.classisland.tech/community/"/>
-                            </StackPanel>
                         </Grid>
                     </StackPanel>
                 </materialDesign:Card>
             </StackPanel>
 
-            <materialDesign:Card Margin="0 12 0 0" ClipContent="True">
-                <StackPanel Style="{StaticResource LinkButtonGroupStackPanelStyle}">
-                    
-                    <Button Command="{x:Static commands:UriNavigationCommands.UriNavigationCommand}"
-                            CommandParameter="https://github.com/ClassIsland/ClassIsland/issues/">
-                        <Grid>
-                            <TextBlock Text="问题反馈/功能建议" />
-                            <materialDesign:PackIcon Kind="ExternalLink" HorizontalAlignment="Right"
-                                                     VerticalAlignment="Center"/>
-                        </Grid>
-                    </Button>
-                    <Separator Margin="0 -0.5" Opacity="0.5"/>
-                    <Button Command="{x:Static commands:UriNavigationCommands.UriNavigationCommand}"
-                            CommandParameter="https://github.com/ClassIsland/voting/discussions/categories/classisland?discussions_q=is%3Aopen+category%3AClassIsland+sort%3Atop">
-                        <Grid>
-                            <TextBlock Text="功能投票" />
-                            <materialDesign:PackIcon Kind="ExternalLink" HorizontalAlignment="Right"
-                                                     VerticalAlignment="Center"/>
-                        </Grid>
-                    </Button>
-                    <Separator Margin="0 -0.5" Opacity="0.5"/>
-                    <Button Click="ButtonDiagnosticInfo_OnClick"
-                            Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
-                            CommandParameter="{StaticResource DiagnosticInfoDialog}">
-                        <Grid>
-                            <TextBlock Text="查看诊断信息" />
-                        </Grid>
-                    </Button>
-                </StackPanel>
-            </materialDesign:Card>
+            
 
             <materialDesign:Card Margin="0 12 0 0" ClipContent="True" MouseLeftButtonDown="Sayings_OnMouseLeftButtonDown"
                                  Visibility="{Binding ManagementService.Policy.DisableEasterEggs, Converter={StaticResource InverseBoolToVisConverter}}">
@@ -335,23 +82,8 @@
 
             <materialDesign:Card Margin="0 12 0 0" ClipContent="True">
                 <StackPanel Style="{StaticResource LinkButtonGroupStackPanelStyle}">
-                    <TextBlock Text="鸣谢" FontWeight="Bold" Margin="16 12 16 6"/>
-                    <Button Click="ButtonContributors_OnClick">
-                        <Grid>
-                            <TextBlock Text="贡献人员" />
-                        </Grid>
-                    </Button>
-                    <Separator Margin="0 -0.5" Opacity="0.5"/>
-                    <Button Click="ButtonThirdPartyLibs_OnClick">
-                        <Grid>
-                            <TextBlock Text="第三方库" />
-                        </Grid>
-                    </Button>
-                    <Separator Margin="0 -0.5" Opacity="0.5"/>
                     <TextBlock LineHeight="30" Margin="24 12 0 0" FontSize="14" TextWrapping="Wrap">
-                        本项目受到
-                        <Hyperlink Click="Hyperlink2_OnClick">DuguSand/class_form</Hyperlink>
-                        的启发而开发。<LineBreak/>
+                        本项目受到 DuguSand/class_form 的启发而开发。<LineBreak/>
                         界面主题和部分控件使用了 MaterialDesignInXamlToolkit 框架。<LineBreak/>
                         应用字体使用了华为出品的 HarmonyOS Sans。<LineBreak/>
                         感谢协助本应用测试的同学。<LineBreak/>
@@ -360,23 +92,6 @@
                         部分图像资源（/Assets/HoYoStickers/*）来自米游社和 Bilibili 装扮表情包，版权归 miHoYo 所有。<LineBreak/>
                         感谢其他使用的第三方库和贡献成员，详见贡献名单和第三方库。
                     </TextBlock>
-                </StackPanel>
-            </materialDesign:Card>
-
-            <materialDesign:Card Margin="0 12 0 0" ClipContent="True">
-                <StackPanel Style="{StaticResource LinkButtonGroupStackPanelStyle}">
-                    <Button Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
-                            CommandParameter="{StaticResource OpenSourceLicense}">
-                        <Grid>
-                            <TextBlock Text="查看开放源代码许可" />
-                        </Grid>
-                    </Button>
-                    <Separator Margin="0 -0.5" Opacity="0.5"/>
-                    <Button Click="ButtonPrivacy_OnClick">
-                        <Grid>
-                            <TextBlock Text="查看隐私政策" />
-                        </Grid>
-                    </Button>
                 </StackPanel>
             </materialDesign:Card>
         </StackPanel>

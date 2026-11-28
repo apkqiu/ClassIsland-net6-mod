@@ -15,8 +15,6 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
-using ClassIsland.Core.Abstractions.Services.Management;
-using ClassIsland.Core.Abstractions.Services.Metadata;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Enums.SettingsWindow;
 using ClassIsland.Services;
@@ -32,26 +30,21 @@ public partial class GeneralSettingsPage : SettingsPageBase
 {
     public SettingsService SettingsService { get; }
 
-    public IManagementService ManagementService { get; }
 
     public IExactTimeService ExactTimeService { get; }
 
     public MiniInfoProviderHostService MiniInfoProviderHostService { get; }
     public ISplashService SplashService { get; }
-    public IAnnouncementService AnnouncementService { get; }
-
     public GeneralSettingsViewModel ViewModel { get; } = new();
 
-    public GeneralSettingsPage(SettingsService settingsService, IManagementService managementService, IExactTimeService exactTimeService, MiniInfoProviderHostService miniInfoProviderHostService, ISplashService splashService, IAnnouncementService announcementService)
+    public GeneralSettingsPage(SettingsService settingsService,IExactTimeService exactTimeService, MiniInfoProviderHostService miniInfoProviderHostService, ISplashService splashService)
     {
         InitializeComponent();
         DataContext = this;
         SettingsService = settingsService;
-        ManagementService = managementService;
         ExactTimeService = exactTimeService;
         MiniInfoProviderHostService = miniInfoProviderHostService;
         SplashService = splashService;
-        AnnouncementService = announcementService;
     }
 
     private void SettingsOnPropertyChanged(object? sender, PropertyChangedEventArgs e)

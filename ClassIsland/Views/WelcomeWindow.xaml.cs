@@ -3,14 +3,10 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
-
-using ClassIsland.Controls;
 using ClassIsland.Core;
-using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Controls;
 using ClassIsland.Helpers;
 using ClassIsland.Services;
-using ClassIsland.Services.Management;
 using ClassIsland.ViewModels;
 
 using MaterialDesignThemes.Wpf;
@@ -35,7 +31,6 @@ public partial class WelcomeWindow : MyWindow
 
     public SettingsService SettingsService { get; } = App.GetService<SettingsService>();
 
-    public IManagementService ManagementService { get; } = App.GetService<IManagementService>();
 
     public WelcomeWindow()
     {
@@ -131,11 +126,6 @@ public partial class WelcomeWindow : MyWindow
         ViewModel.FlipIndex = ViewModel.FlipIndex + 1 >= 3 ? 0 : ViewModel.FlipIndex + 1;
         if (ViewModel.FlipIndex >= 2)
             ViewModel.IsFlipEnd = true;
-    }
-
-    private async void ButtonJoinManagementOnClick(object sender, RoutedEventArgs e)
-    {
-        await DialogHost.Show(new JoinManagementDialog(), ViewModel.DialogId);
     }
 
     private async void FrameworkElement_OnLoaded(object sender, RoutedEventArgs e)

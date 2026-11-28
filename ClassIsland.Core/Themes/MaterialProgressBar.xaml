@@ -1,13 +1,15 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-                    xmlns:controls="clr-namespace:ClassIsland.Core.Controls">
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:ClassIsland.Core.Controls"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml" />
     </ResourceDictionary.MergedDictionaries>
-    <Style TargetType="ProgressBar"
-           x:Key="MaterialDesignLinearProgressBar2"
-           BasedOn="{StaticResource MaterialDesignLinearProgressBar}">
+    <Style
+        x:Key="MaterialDesignLinearProgressBar2"
+        BasedOn="{StaticResource MaterialDesignLinearProgressBar}"
+        TargetType="ProgressBar">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ProgressBar}">
@@ -27,23 +29,27 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                         <Storyboard x:Key="OnLoadedNoAnimation">
-                            <DoubleAnimation Storyboard.TargetName="TemplateRoot"
-                               Storyboard.TargetProperty="(UIElement.Opacity)"
-                               To="1"
-                               Duration="0" />
-                            <DoubleAnimation Storyboard.TargetName="TemplateRoot"
-                               Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)"
-                               To="1"
-                               Duration="0" />
-                            <DoubleAnimation Storyboard.TargetName="TemplateRoot"
-                               Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)"
-                               To="1"
-                               Duration="0" />
+                            <DoubleAnimation
+                                Storyboard.TargetName="TemplateRoot"
+                                Storyboard.TargetProperty="(UIElement.Opacity)"
+                                To="1"
+                                Duration="0" />
+                            <DoubleAnimation
+                                Storyboard.TargetName="TemplateRoot"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)"
+                                To="1"
+                                Duration="0" />
+                            <DoubleAnimation
+                                Storyboard.TargetName="TemplateRoot"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)"
+                                To="1"
+                                Duration="0" />
                         </Storyboard>
                     </ControlTemplate.Resources>
-                    <Grid x:Name="TemplateRoot"
-                            Opacity="0"
-                            RenderTransformOrigin="0,0.5">
+                    <Grid
+                        x:Name="TemplateRoot"
+                        Opacity="0"
+                        RenderTransformOrigin="0,0.5">
                         <Grid.RenderTransform>
                             <TransformGroup>
                                 <ScaleTransform ScaleX="0" ScaleY="0" />
@@ -52,23 +58,45 @@
                                 <TranslateTransform />
                             </TransformGroup>
                         </Grid.RenderTransform>
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" />
+                        <Rectangle x:Name="PART_Track" />
+                        <Grid
+                            x:Name="PART_Indicator"
+                            HorizontalAlignment="Left"
+                            ClipToBounds="true">
+                            <Rectangle x:Name="Indicator" Fill="{TemplateBinding Foreground}" />
+                            <Rectangle
+                                x:Name="Animation"
+                                Fill="{TemplateBinding Foreground}"
+                                RenderTransformOrigin="0.5,0.5">
+                                <Rectangle.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform />
+                                        <SkewTransform />
+                                        <RotateTransform />
+                                        <TranslateTransform />
+                                    </TransformGroup>
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                        </Grid>
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="CommonStates">
                                 <VisualState x:Name="Determinate" />
                                 <VisualState x:Name="Indeterminate">
                                     <Storyboard RepeatBehavior="Forever">
-                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Animation"
-                                                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)"
-                                                                       >
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Animation" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
                                             <EasingDoubleKeyFrame KeyTime="0" Value="0.25" />
                                             <EasingDoubleKeyFrame KeyTime="0:0:1" Value="0.5">
                                                 <EasingDoubleKeyFrame.EasingFunction>
-                                                    <ExponentialEase EasingMode="EaseOut"/>
+                                                    <ExponentialEase EasingMode="EaseOut" />
                                                 </EasingDoubleKeyFrame.EasingFunction>
                                             </EasingDoubleKeyFrame>
                                             <EasingDoubleKeyFrame KeyTime="0:0:1" Value="0.5">
                                                 <EasingDoubleKeyFrame.EasingFunction>
-                                                    <ExponentialEase EasingMode="EaseOut"/>
+                                                    <ExponentialEase EasingMode="EaseOut" />
                                                 </EasingDoubleKeyFrame.EasingFunction>
                                             </EasingDoubleKeyFrame>
                                             <EasingDoubleKeyFrame KeyTime="0:0:2" Value="0.25" />
@@ -83,27 +111,6 @@
                                 </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
-                        <Border Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}" />
-                        <Rectangle x:Name="PART_Track" />
-                        <Grid x:Name="PART_Indicator"
-                  HorizontalAlignment="Left"
-                  ClipToBounds="true">
-                            <Rectangle x:Name="Indicator" Fill="{TemplateBinding Foreground}" />
-                            <Rectangle x:Name="Animation"
-                         Fill="{TemplateBinding Foreground}"
-                         RenderTransformOrigin="0.5,0.5">
-                                <Rectangle.RenderTransform>
-                                    <TransformGroup>
-                                        <ScaleTransform />
-                                        <SkewTransform />
-                                        <RotateTransform />
-                                        <TranslateTransform />
-                                    </TransformGroup>
-                                </Rectangle.RenderTransform>
-                            </Rectangle>
-                        </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="materialDesign:TransitionAssist.DisableTransitions" Value="True">
@@ -142,5 +149,5 @@
         </Setter>
     </Style>
 
-    <Style TargetType="ProgressBar" BasedOn="{StaticResource MaterialDesignLinearProgressBar2}"/>
+    <Style BasedOn="{StaticResource MaterialDesignLinearProgressBar2}" TargetType="ProgressBar" />
 </ResourceDictionary>

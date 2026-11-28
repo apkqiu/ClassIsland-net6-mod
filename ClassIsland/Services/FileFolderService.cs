@@ -5,8 +5,6 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClassIsland.Services.AppUpdating;
-using ClassIsland.Services.Management;
 using ClassIsland.Services.SpeechService;
 
 using Microsoft.Extensions.Hosting;
@@ -23,19 +21,11 @@ public class FileFolderService(SettingsService settingsService, ILogger<FileFold
     private static List<string> Folders =
     [
         App.AppDataFolderPath,
-        ManagementService.ManagementConfigureFolderPath,
         App.AppTempFolderPath,
         App.AppCacheFolderPath,
-        UpdateService.UpdateCachePath,
-        EdgeTtsService.EdgeTtsCacheFolderPath,
-        PluginService.PluginsPkgRootPath,
-        PluginService.PluginsRootPath,
-        PluginService.PluginConfigsFolderPath,
-        PluginService.PluginsIndexPath,
         Path.Combine(App.AppRootFolderPath, "Backups"),
         App.AppLogFolderPath,
         AutomationService.AutomationConfigsFolderPath,
-        ManagementService.LocalManagementConfigureFolderPath
     ];
 
     public static void CreateFolders()

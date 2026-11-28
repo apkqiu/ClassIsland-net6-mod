@@ -9,7 +9,6 @@ using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers;
 using ClassIsland.Core.Controls.CommonDialog;
 using ClassIsland.Helpers;
-using ClassIsland.Models.Authorize;
 
 namespace ClassIsland.Views;
 
@@ -72,11 +71,6 @@ public partial class FeatureDebugWindow : MyWindow
         MarkdownReader.Document = MarkdownConvertHelper.ConvertMarkdown(TextBoxMarkdown.Text);
     }
 
-    private void ButtonShowAuthWindow_OnClick(object sender, RoutedEventArgs e)
-    {
-        var window = new AuthorizeWindow(new Credential(), true);
-        window.ShowDialog();
-    }
 
     private async void ButtonCreateCredential_OnClick(object sender, RoutedEventArgs e)
     {

@@ -1,3 +1,21 @@
+using ClassIsland.Controls.NotificationEffects;
+using ClassIsland.Core;
+using ClassIsland.Core.Abstractions.Services;
+using ClassIsland.Core.Helpers.Native;
+using ClassIsland.Models.EventArgs;
+using ClassIsland.Services;
+using ClassIsland.Shared;
+using ClassIsland.Shared.Abstraction.Models;
+using ClassIsland.Shared.Abstraction.Services;
+using ClassIsland.Shared.Interfaces;
+using ClassIsland.Shared.Models.Notification;
+using ClassIsland.ViewModels;
+using ClassIsland.Views;
+using Linearstar.Windows.RawInput;
+using Microsoft.Extensions.Logging;
+using Microsoft.Win32;
+using NAudio.Wave;
+using NAudio.Wave.SampleProviders;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,49 +25,18 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Windows.Win32.UI.Accessibility;
-using ClassIsland.Controls.NotificationEffects;
-using ClassIsland.Core;
-using ClassIsland.Core.Abstractions.Services;
-using ClassIsland.Core.Abstractions.Services.Management;
-using ClassIsland.Core.Helpers.Native;
-using ClassIsland.Models;
-using ClassIsland.Models.EventArgs;
-using ClassIsland.Shared.Abstraction.Models;
-using ClassIsland.Shared.Abstraction.Services;
-using ClassIsland.Shared.Enums;
-using ClassIsland.Shared.Interfaces;
-using ClassIsland.Shared.Models.Notification;
-using ClassIsland.Shared.Models.Profile;
-using ClassIsland.Services;
-using ClassIsland.Shared;
-using ClassIsland.ViewModels;
-using ClassIsland.Views;
-using ControlzEx.Windows.Shell;
-using H.NotifyIcon;
-
-using Microsoft.Extensions.Logging;
-using Microsoft.Win32;
-
-using NAudio.Wave;
-using Sentry;
 using Application = System.Windows.Application;
-using Window = System.Windows.Window;
-using NAudio.Wave.SampleProviders;
-using Linearstar.Windows.RawInput;
-using ProgressBar = System.Windows.Controls.ProgressBar;
-using WindowChrome = System.Windows.Shell.WindowChrome;
-using ClassIsland.Services.Management;
 using Point = System.Windows.Point;
+using Window = System.Windows.Window;
+using WindowChrome = System.Windows.Shell.WindowChrome;
 
 
 #if DEBUG
@@ -121,16 +108,14 @@ public partial class MainWindow : Window
     private double _latestDpiX = 1.0;
     private double _latestDpiY = 1.0;
 
-    private DispatcherTimer TouchInFadingTimer { get; set; } = new();
 
     private Stopwatch RawInputUpdateStopWatch { get; } = new();
 
     public ClassChangingWindow? ClassChangingWindow { get; set; }
-    
+
     private IUriNavigationService UriNavigationService { get; }
     public IRulesetService RulesetService { get; }
     public IWindowRuleService WindowRuleService { get; }
-    public IManagementService ManagementService { get; }
 
     public event EventHandler<MousePosChangedEventArgs>? MousePosChanged;
 
@@ -157,12 +142,12 @@ public partial class MainWindow : Window
         set { SetValue(NotificationProgressBarValueProperty, value); }
     }
 
-    public MainWindow(SettingsService settingsService, 
+    public MainWindow(SettingsService settingsService,
         IProfileService profileService,
-        INotificationHostService notificationHostService, 
+        INotificationHostService notificationHostService,
         ITaskBarIconService taskBarIconService,
-        IThemeService themeService, 
-        ILogger<MainWindow> logger, 
+        IThemeService themeService,
+        ILogger<MainWindow> logger,
         ISpeechService speechService,
         IExactTimeService exactTimeService,
         TopmostEffectWindow topmostEffectWindow,
@@ -170,8 +155,7 @@ public partial class MainWindow : Window
         ILessonsService lessonsService,
         IUriNavigationService uriNavigationService,
         IRulesetService rulesetService,
-        IWindowRuleService windowRuleService,
-        IManagementService managementService)
+        IWindowRuleService windowRuleService)
     {
         Logger = logger;
         SpeechService = speechService;
@@ -187,7 +171,6 @@ public partial class MainWindow : Window
         UriNavigationService = uriNavigationService;
         RulesetService = rulesetService;
         WindowRuleService = windowRuleService;
-        ManagementService = managementService;
 
         IAppHost.GetService<ISplashService>().SetDetailedStatus("正在初始化主界面（步骤 1/2）");
         SettingsService.PropertyChanged += (sender, args) =>
@@ -201,7 +184,6 @@ public partial class MainWindow : Window
         ViewModel.PropertyChanged += ViewModelOnPropertyChanged;
         InitializeComponent();
         RulesetService.StatusUpdated += RulesetServiceOnStatusUpdated;
-        TouchInFadingTimer.Tick += TouchInFadingTimerOnTick;
         IsRunningCompatibleMode = SettingsService.Settings.IsCompatibleWindowTransparentEnabled;
         if (IsRunningCompatibleMode)
         {
@@ -216,12 +198,6 @@ public partial class MainWindow : Window
                 ResizeBorderThickness = new Thickness(0)
             });
         }
-    }
-
-    private void TouchInFadingTimerOnTick(object? sender, EventArgs e)
-    {
-        ViewModel.IsMouseIn = false;
-        TouchInFadingTimer.Stop();
     }
 
     private void RulesetServiceOnStatusUpdated(object? sender, EventArgs e)
@@ -306,8 +282,8 @@ public partial class MainWindow : Window
     public Point GetCenter()
     {
         GetCurrentDpi(out var dpi, out _);
-        
-        if (VisualTreeUtils.FindChildVisualByName<Grid>(this, "PART_GridWrapper") is not { } gridWrapper) 
+
+        if (VisualTreeUtils.FindChildVisualByName<Grid>(this, "PART_GridWrapper") is not { } gridWrapper)
             return new Point(0, 0);
         var p = gridWrapper.TranslatePoint(new Point(gridWrapper.ActualWidth / 2, gridWrapper.ActualHeight / 2), this);
         p.Y = Top + (ActualHeight / 2);
@@ -544,7 +520,7 @@ public partial class MainWindow : Window
                 // ignored
             }
         }
-        
+
         base.OnContentRendered(e);
 #if DEBUG
         MemoryProfiler.GetSnapshot("MainWindow OnContentRendered");
@@ -720,7 +696,6 @@ public partial class MainWindow : Window
     protected override void OnInitialized(EventArgs e)
     {
         base.OnInitialized(e);
-        var span = SentrySdk.GetSpan()?.StartChild("startup-initialize-mainWindow");
         if (DesignerProperties.GetIsInDesignMode(this))
             return;
         ViewModel.Profile.PropertyChanged += (sender, args) => SaveProfile();
@@ -733,7 +708,6 @@ public partial class MainWindow : Window
         UserPrefrenceUpdateStopwatch.Start();
         SystemEvents.UserPreferenceChanged += OnSystemEventsOnUserPreferenceChanged;
         AppBase.Current.AppStopping += (sender, args) => SystemEvents.UserPreferenceChanged -= OnSystemEventsOnUserPreferenceChanged;
-        span?.Finish();
     }
 
     private void OnSystemEventsOnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs args)
@@ -912,10 +886,6 @@ public partial class MainWindow : Window
 
     private async void MenuItemExitApp_OnClick(object sender, RoutedEventArgs e)
     {
-        if (!await ManagementService.AuthorizeByLevel(ManagementService.CredentialConfig.ExitApplicationAuthorizeLevel))
-        {
-            return;
-        }
         ViewModel.IsClosing = true;
         Close();
     }
@@ -934,7 +904,7 @@ public partial class MainWindow : Window
         AppBase.Current.Stop();
     }
 
-    private void UpdateWindowPos(bool updateEffectWindow=false)
+    private void UpdateWindowPos(bool updateEffectWindow = false)
     {
         GetCurrentDpi(out var dpiX, out var dpiY);
 
@@ -942,8 +912,8 @@ public partial class MainWindow : Window
         ViewModel.GridRootLeft = Width / 10 * (scale - 1);
         ViewModel.GridRootTop = Height / 10 * (scale - 1);
 
-        var screen = ViewModel.Settings.WindowDockingMonitorIndex < Screen.AllScreens.Length  && ViewModel.Settings.WindowDockingMonitorIndex >= 0
-            ? Screen.AllScreens[ViewModel.Settings.WindowDockingMonitorIndex] 
+        var screen = ViewModel.Settings.WindowDockingMonitorIndex < Screen.AllScreens.Length && ViewModel.Settings.WindowDockingMonitorIndex >= 0
+            ? Screen.AllScreens[ViewModel.Settings.WindowDockingMonitorIndex]
             : Screen.PrimaryScreen;
         if (screen == null)
             return;
@@ -995,7 +965,7 @@ public partial class MainWindow : Window
         }
     }
 
-    public void GetCurrentDpi(out double dpiX, out double dpiY, Visual? visual=null)
+    public void GetCurrentDpi(out double dpiX, out double dpiY, Visual? visual = null)
     {
         dpiX = _latestDpiX;
         dpiY = _latestDpiY;
@@ -1003,12 +973,12 @@ public partial class MainWindow : Window
         try
         {
             var source = PresentationSource.FromVisual(realVisual);
-            if (source?.CompositionTarget == null) 
+            if (source?.CompositionTarget == null)
                 return;
             _latestDpiX = dpiX = 1.0 * source.CompositionTarget.TransformToDevice.M11;
             _latestDpiY = dpiY = 1.0 * source.CompositionTarget.TransformToDevice.M22;
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             Logger.LogError(ex, "无法获取当前dpi");
         }
@@ -1099,10 +1069,6 @@ public partial class MainWindow : Window
 
     private async void OpenClassSwapWindow()
     {
-        if (!await ManagementService.AuthorizeByLevel(ManagementService.CredentialConfig.ChangeLessonsAuthorizeLevel))
-        {
-            return;
-        }
         if (LessonsService.CurrentClassPlan == null) // 如果今天没有课程，则选择临时课表
         {
             App.GetService<ProfileSettingsWindow>().OpenDrawer("TemporaryClassPlan");
@@ -1144,13 +1110,14 @@ public partial class MainWindow : Window
             }
             return IntPtr.Zero;
         });
+        
     }
 
     private void GridWrapper_OnSizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (double.IsNaN(e.NewSize.Width))
             return;
-        if ( double.IsNaN(BackgroundWidth))
+        if (double.IsNaN(BackgroundWidth))
         {
             BackgroundWidth = e.NewSize.Width;
             return;
@@ -1159,7 +1126,7 @@ public partial class MainWindow : Window
         var m = e.NewSize.Width > BackgroundWidth;
         var s = ViewModel.Settings.DebugAnimationScale;
         var t = m ? 600 * s : 800 * s;
-        var da = new DoubleAnimation()  
+        var da = new DoubleAnimation()
         {
             From = BackgroundWidth,
             To = e.NewSize.Width,

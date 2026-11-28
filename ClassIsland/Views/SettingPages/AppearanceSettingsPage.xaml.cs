@@ -28,7 +28,6 @@ namespace ClassIsland.Views.SettingPages;
 [SettingsPageInfo("appearance", "外观", PackIconKind.ThemeOutline, PackIconKind.Theme, SettingsPageCategory.Internal)]
 public partial class AppearanceSettingsPage : SettingsPageBase
 {
-    public AppearanceSettingsViewModel ViewModel { get; } = new();
 
     public SettingsService SettingsService { get; }
 

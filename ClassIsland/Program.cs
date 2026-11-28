@@ -1,24 +1,14 @@
 ﻿using ClassIsland.Models;
 using System;
-using System.Collections;
 using System.CommandLine.NamingConventionBinder;
 using System.CommandLine;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Forms;
 using ClassIsland;
 using ClassIsland.Services;
 using ClassIsland.Shared.IPC;
 using ClassIsland.Shared.IPC.Abstractions.Services;
 using dotnetCampus.Ipc.CompilerServices.GeneratedProxies;
-using Microsoft.Win32;
-using Sentry;
-using NAudio;
-using Clipboard = System.Windows.Clipboard;
-using CommonDialog = System.Windows.Forms.CommonDialog;
-using MessageBox = System.Windows.MessageBox;
 
 Thread.CurrentThread.SetApartmentState(ApartmentState.Unknown);
 Thread.CurrentThread.SetApartmentState(ApartmentState.STA);
@@ -74,60 +64,15 @@ if (!createNew)
     }
 }
 
-void ConfigureSentry(SentryOptions options)
-{
-    // A Sentry Data Source Name (DSN) is required.
-    // See https://docs.sentry.io/product/sentry-basics/dsn-explainer/
-    // You can set it in the SENTRY_DSN environment variable, or you can set it in code here.
-    options.Dsn = "https://16f66314173eb09592b08a5ee80f7352@todayeatsentry.classisland.tech:21815/2";
-    // When debug is enabled, the Sentry client will emit detailed debugging information to the console.
-    // This might be helpful, or might interfere with the normal operation of your application.
-    // We enable it here for demonstration purposes when first trying Sentry.
-    // You shouldn't do this in your applications unless you're troubleshooting issues with Sentry.
-    options.Debug = App.ApplicationCommand.EnableSentryDebug;
-    // This option is recommended. It enables Sentry's "Release Health" feature.
-    options.AutoSessionTracking = true;
-    options.Release = App.AppVersion;
-    options.SendClientReports = false;
-    // Enabling this option is recommended for client applications only. It ensures all threads use the same global scope.
-    options.IsGlobalModeEnabled = true;
-    // Example sample rate for your transactions: captures 10% of transactions
-    if (App.ApplicationCommand.EnableSentryDebug)
-    {
-        options.TracesSampleRate = 1.0;
-        // options.ProfilesSampleRate = 1.0;
-    }
-    else
-    {
-        options.TracesSampleRate = 0.05;
-        // options.ProfilesSampleRate = 0.016;
-    }
-
-    options.ExperimentalMetrics = new ExperimentalMetricsOptions { EnableCodeLocations = true };
-}
-
-var sentryEnabled = Environment.GetEnvironmentVariable("ClassIsland_IsSentryEnabled") is "1" or null;
-if (sentryEnabled )
-{
-    SentrySdk.Init(ConfigureSentry);
-    SentrySdk.ConfigureScope(s =>
-    {
-        s.SetTag("assetsTrimmed", App.IsAssetsTrimmedInternal.ToString());
-    });
-}
 var app = new App()
 {
     Mutex = mutex,
     IsMutexCreateNew = createNew,
-    IsSentryEnabled = sentryEnabled
+    IsSentryEnabled = false
 };
 app.InitializeComponent();
 app.Run();
 return;
-
-
-
-
 static async Task ProcessUriNavigationAsync()
 {
     try

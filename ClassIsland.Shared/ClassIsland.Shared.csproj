@@ -13,10 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="AttachedObject\" />
     <Folder Include="Helpers\" />
-    <Folder Include="Attributes\" />
-    <Folder Include="Services\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -46,6 +43,17 @@
 
   <Import Project="..\GeneratePackage.props" />
   <Import Project="..\Global.props" />
+  <ItemGroup>
+    <Compile Remove="AttachedObject\**" />
+    <Compile Remove="Attributes\**" />
+    <Compile Remove="Services\**" />
+    <EmbeddedResource Remove="AttachedObject\**" />
+    <EmbeddedResource Remove="Attributes\**" />
+    <EmbeddedResource Remove="Services\**" />
+    <None Remove="AttachedObject\**" />
+    <None Remove="Attributes\**" />
+    <None Remove="Services\**" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Update="GitInfo" Version="3.3.5">
       <PrivateAssets>all</PrivateAssets>

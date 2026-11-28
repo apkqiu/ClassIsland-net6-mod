@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -8,13 +9,11 @@ using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls;
-using ClassIsland.Models;
 using ClassIsland.Models.EventArgs;
 using ClassIsland.Services;
 using ClassIsland.Shared;
 using Linearstar.Windows.RawInput;
 using Microsoft.Extensions.Logging;
-using ILogger = Grpc.Core.Logging.ILogger;
 
 namespace ClassIsland.Controls;
 
@@ -41,7 +40,7 @@ public class MainWindowLine : Control
     }
 
     public static readonly DependencyProperty WindowDockingLocationProperty = DependencyProperty.Register(
-        nameof(WindowDockingLocation), typeof(int ), typeof(MainWindowLine), new PropertyMetadata(default(int )));
+        nameof(WindowDockingLocation), typeof(int), typeof(MainWindowLine), new PropertyMetadata(default(int)));
 
 
     public static readonly DependencyProperty IsMainLineProperty = DependencyProperty.Register(
@@ -53,9 +52,9 @@ public class MainWindowLine : Control
         set { SetValue(IsMainLineProperty, value); }
     }
 
-    public int  WindowDockingLocation
+    public int WindowDockingLocation
     {
-        get { return (int )GetValue(WindowDockingLocationProperty); }
+        get { return (int)GetValue(WindowDockingLocationProperty); }
         set { SetValue(WindowDockingLocationProperty, value); }
     }
 
@@ -117,9 +116,14 @@ public class MainWindowLine : Control
     {
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+        TouchInFadingTimer.Tick += TouchInFadingTimerOnTick;
         AddHandler(ComponentPresenter.ComponentVisibilityChangedEvent, new RoutedEventHandler(UpdateVisibilityState));
     }
-
+    private void TouchInFadingTimerOnTick(object? sender, EventArgs e)
+    {
+        IsMouseIn = false;
+        TouchInFadingTimer.Stop();
+    }
     private void UpdateVisibilityState(object sender, RoutedEventArgs args)
     {
         Logger.LogTrace("ComponentVisibilityChangedEvent handled");
@@ -135,6 +139,7 @@ public class MainWindowLine : Control
         MainWindow.MainWindowAnimationEvent += MainWindowOnMainWindowAnimationEvent;
         SettingsService.Settings.PropertyChanged += SettingsOnPropertyChanged;
         UpdateFadeStatus();
+        BeginStoryboard("OverlayOut");
     }
 
 
@@ -165,7 +170,12 @@ public class MainWindowLine : Control
     private Storyboard BeginStoryboard(string name)
     {
         var a = (Storyboard)FindResource(name);
-        GridWrapper?.BeginStoryboard(a);
+        try
+        {
+            GridWrapper?.BeginStoryboard(a);
+
+        }
+        catch { }
         return a;
     }
 
@@ -183,24 +193,24 @@ public class MainWindowLine : Control
         switch (e.Data)
         {
             case RawInputDigitizerData digitizerData:
-            {
-                var contacts = digitizerData.Contacts;
-                //Logger.LogTrace("TOUCH {}", string.Join(", ", contacts.ToList().Select(x => $"({x.X}, {x.Y} + {x.Width})")));
-                var r = IsMouseIn =
-                    contacts.ToList().Exists(x => GetMouseStatusByPos(new System.Drawing.Point(x.X, x.Y)));
-                if (SettingsService.Settings.TouchInFadingDurationMs > 0 && r)
                 {
-                    TouchInFadingTimer.Stop();
-                    TouchInFadingTimer.Interval = TimeSpan.FromMilliseconds(SettingsService.Settings.TouchInFadingDurationMs);
-                    TouchInFadingTimer.Start();
-                }
+                    var contacts = digitizerData.Contacts;
+                    //Logger.LogTrace("TOUCH {}", string.Join(", ", contacts.ToList().Select(x => $"({x.X}, {x.Y} + {x.Width})")));
+                    var r = IsMouseIn =
+                        contacts.ToList().Exists(x => GetMouseStatusByPos(new System.Drawing.Point(x.X, x.Y)));
+                    if (SettingsService.Settings.TouchInFadingDurationMs > 0 && r)
+                    {
+                        TouchInFadingTimer.Stop();
+                        TouchInFadingTimer.Interval = TimeSpan.FromMilliseconds(SettingsService.Settings.TouchInFadingDurationMs);
+                        TouchInFadingTimer.Start();
+                    }
 
-                if (!r)
-                {
-                    TouchInFadingTimer.Stop();
+                    if (!r)
+                    {
+                        TouchInFadingTimer.Stop();
+                    }
+                    break;
                 }
-                break;
-            }
             case RawInputMouseData mouseData:
                 //Logger.LogTrace("MOUSE ({}, {}) {}", mouseData.Mouse.LastX, mouseData.Mouse.LastY, mouseData.Mouse.Buttons);
                 //if (TouchInFadingTimer.IsEnabled)
@@ -221,6 +231,11 @@ public class MainWindowLine : Control
         {
             GetCursorPos(out var ptr);
             IsMouseIn = GetMouseStatusByPos(ptr);
+            if (SettingsService.Settings.TouchInFadingDurationMs > 0 && IsMouseIn)
+            {
+                TouchInFadingTimer.Interval = TimeSpan.FromMilliseconds(SettingsService.Settings.TouchInFadingDurationMs);
+                TouchInFadingTimer.Start();
+            }
         }
         catch (Exception ex)
         {
@@ -228,9 +243,21 @@ public class MainWindowLine : Control
         }
     }
 
+    System.Drawing.Point? lastPoint = null;
     private void MainWindowOnMousePosChanged(object? sender, MousePosChangedEventArgs e)
     {
-        IsMouseIn = GetMouseStatusByPos(e.Pos);
+        if (e.Pos != lastPoint)
+        {
+            IsMouseIn = GetMouseStatusByPos(e.Pos);
+            TouchInFadingTimer.Stop();
+            lastPoint = e.Pos;
+            if (SettingsService.Settings.TouchInFadingDurationMs > 0 && IsMouseIn)
+            {
+                TouchInFadingTimer.Interval = TimeSpan.FromMilliseconds(SettingsService.Settings.TouchInFadingDurationMs);
+                TouchInFadingTimer.Start();
+            }
+        }
+
     }
 
     public override void OnApplyTemplate()
@@ -239,7 +266,7 @@ public class MainWindowLine : Control
         {
             GridWrapper = wrapper;
             wrapper.SizeChanged += WrapperOnSizeChanged;
-        } 
+        }
         base.OnApplyTemplate();
     }
 

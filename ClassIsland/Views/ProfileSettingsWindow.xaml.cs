@@ -16,7 +16,6 @@ using ClassIsland.Controls;
 using ClassIsland.Converters;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
-using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Converters;
 using ClassIsland.Core.Enums;
@@ -24,7 +23,6 @@ using ClassIsland.Core.Helpers.Native;
 using ClassIsland.Models;
 using ClassIsland.Shared.Models.Profile;
 using ClassIsland.Services;
-using ClassIsland.Services.Management;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Extensions;
 using ClassIsland.Shared.Models.Action;
@@ -56,7 +54,6 @@ public partial class ProfileSettingsWindow : MyWindow
 
     public IHangService HangService { get; } = App.GetService<IHangService>();
 
-    public IManagementService ManagementService { get; } = App.GetService<IManagementService>();
 
     public IExactTimeService ExactTimeService { get; } = App.GetService<IExactTimeService>();
 
@@ -437,7 +434,6 @@ public partial class ProfileSettingsWindow : MyWindow
 
     private void Subject_OnPaste(object? sender, ExecutedRoutedEventArgs e)
     {
-        if (ManagementService.Policy.DisableProfileSubjectsEditing) return;
 
         foreach (var i in Clipboard.GetText().Split("\n").Select(i => i.Replace("\r", "")).Where(i => !string.IsNullOrWhiteSpace(i)))
         {
@@ -911,13 +907,6 @@ public partial class ProfileSettingsWindow : MyWindow
 
     private void ButtonImportFromFile_OnClick(object sender, RoutedEventArgs e)
     {
-        if (ManagementService.Policy.DisableProfileClassPlanEditing ||
-            ManagementService.Policy.DisableProfileTimeLayoutEditing || ManagementService.Policy.DisableProfileEditing)
-        {
-            ViewModel.MessageQueue.Enqueue($"此功能已被您的组织禁用。");
-            return;
-        }
-
         ViewModel.IsProfileImportMenuOpened = true;
         //var eiw = App.GetService<ExcelImportWindow>();
         //eiw.Show();
@@ -932,12 +921,6 @@ public partial class ProfileSettingsWindow : MyWindow
         if (filename == null)
             return;
         Debug.WriteLine(filename);
-        if (ManagementService.Policy.DisableProfileClassPlanEditing ||
-            ManagementService.Policy.DisableProfileTimeLayoutEditing || ManagementService.Policy.DisableProfileEditing)
-        {
-            ViewModel.MessageQueue.Enqueue($"此功能已被您的组织禁用。");
-            return;
-        }
         if (Path.GetExtension(filename) != ".xlsx")
         {
             ViewModel.MessageQueue.Enqueue($"不支持的文件：{filename}");
@@ -1044,10 +1027,6 @@ public partial class ProfileSettingsWindow : MyWindow
     {
         if (!IsOpened)
         {
-            if (!await ManagementService.AuthorizeByLevel(ManagementService.CredentialConfig.EditProfileAuthorizeLevel))
-            {
-                return;
-            }
             SentrySdk.Metrics.Increment("views.ProfileSettingsWindow.open");
             IsOpened = true;
             Show();

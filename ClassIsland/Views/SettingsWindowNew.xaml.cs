@@ -23,7 +23,6 @@ using System.Windows.Threading;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
-using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Controls.CommonDialog;
 using ClassIsland.Core.Enums.SettingsWindow;
@@ -63,7 +62,6 @@ public partial class SettingsWindowNew : MyWindow
 
     private bool IsOpened { get; set; } = false;
 
-    public IManagementService ManagementService { get; }
 
     private IHangService HangService { get; }
 
@@ -79,16 +77,14 @@ public partial class SettingsWindowNew : MyWindow
 
     private string LaunchSettingsPage { get; set; } = StartupSettingsPage;
 
-    private readonly Dictionary<string, SettingsPageBase?> _cachedPages = new();
 
 
-    public SettingsWindowNew(IManagementService managementService, IHangService hangService,
+    public SettingsWindowNew(IHangService hangService,
         ILogger<SettingsWindowNew> logger, DiagnosticService diagnosticService, SettingsService settingsService,
         IComponentsService componentsService, IUriNavigationService uriNavigationService)
     {
         Logger = logger;
         DataContext = this;
-        ManagementService = managementService;
         ComponentsService = componentsService;
         DiagnosticService = diagnosticService;
         HangService = hangService;
@@ -100,10 +96,6 @@ public partial class SettingsWindowNew : MyWindow
         NavigationService.Navigating += NavigationServiceOnNavigating;
         ViewModel.PropertyChanged += ViewModelOnPropertyChanged;
 
-        if (ManagementService.Policy.DisableSettingsEditing)
-        {
-            LaunchSettingsPage = "about";
-        }
     }
 
     private async void ViewModelOnPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -130,10 +122,16 @@ public partial class SettingsWindowNew : MyWindow
     protected override async void OnContentRendered(EventArgs e)
     {
         base.OnContentRendered(e);
-        var page = SettingsWindowRegistryService.Registered.FirstOrDefault(x => x.Id == LaunchSettingsPage);
+
+        var targetId = _lastPageId
+                       ?? LaunchSettingsPage
+                       ?? StartupSettingsPage;
+
+        var page = SettingsWindowRegistryService.Registered
+            .FirstOrDefault(x => x.Id == targetId);
+
         ViewModel.IsRendered = true;
         await CoreNavigate(page);
-        //await CoreNavigate(ViewModel.SelectedPageInfo);
     }
 
     private async Task BeginStoryboardAsync(string key)
@@ -245,15 +243,6 @@ public partial class SettingsWindowNew : MyWindow
         {
             return;
         }
-        switch (info.Category)
-        {
-            // 判断是否可以导航
-            case SettingsPageCategory.Internal or SettingsPageCategory.External when
-                ManagementService.Policy.DisableSettingsEditing:
-            case SettingsPageCategory.Debug when
-                ManagementService.Policy.DisableDebugMenu:
-                return;
-        }
 
         if (ViewModel.IsNavigating)
         {
@@ -301,15 +290,8 @@ public partial class SettingsWindowNew : MyWindow
 
     private SettingsPageBase? GetPage(string? id)
     {
-        if (_cachedPages.TryGetValue(id ?? "", out var page))
-        {
-            return page;
-        }
         var pageNew = IAppHost.Host?.Services.GetKeyedService<SettingsPageBase>(id);
-        if (SettingsService.Settings.SettingsPagesCachePolicy >= 1)
-        {
-            _cachedPages[id ?? ""] = pageNew;
-        }
+
 
         return pageNew;
     }
@@ -335,14 +317,10 @@ public partial class SettingsWindowNew : MyWindow
         NavigationService.GoBack();
     }
 
-    public async void Open()
+    public async void Open(bool def = true)
     {
         if (!IsOpened)
         {
-            if (!await ManagementService.AuthorizeByLevel(ManagementService.CredentialConfig.EditSettingsAuthorizeLevel))
-            {
-                return;
-            }
             SentrySdk.Metrics.Increment("views.SettingsWindow.open");
             IsOpened = true;
             Show();
@@ -357,13 +335,40 @@ public partial class SettingsWindowNew : MyWindow
             Activate();
         }
     }
+    private bool _isRestoring;
 
+    protected override async void OnActivated(EventArgs e)
+    {
+        base.OnActivated(e);
+
+        if (_isRestoring)
+            return;
+
+        if (NavigationFrame.Content != null)
+            return;
+
+        _isRestoring = true;
+        try
+        {
+            var page = SettingsWindowRegistryService.Registered
+                .FirstOrDefault(x => x.Id == LaunchSettingsPage);
+
+            if (page != null)
+            {
+                await CoreNavigate(page);
+            }
+        }
+        finally
+        {
+            _isRestoring = false;
+        }
+    }
     public async void Open(string key, Uri? uri = null)
     {
         var page = SettingsWindowRegistryService.Registered.FirstOrDefault(x => x.Id == key) ?? ViewModel.SelectedPageInfo;
         LaunchSettingsPage = key;
         await CoreNavigate(page, uri);
-        Open();
+        Open(false);
     }
 
     public void OpenUri(Uri uri)
@@ -385,10 +390,7 @@ public partial class SettingsWindowNew : MyWindow
         SettingsService.SaveSettings("关闭应用设置窗口");
         ComponentsService.SaveConfig();
         App.GetService<IAutomationService>().SaveConfig("关闭应用设置窗口");
-        if (SettingsService.Settings.SettingsPagesCachePolicy <= 1)
-        {
-            _cachedPages.Clear();
-        }
+        ReleaseFrameContent();
         GC.Collect();
     }
 
@@ -441,19 +443,6 @@ public partial class SettingsWindowNew : MyWindow
         OpenDrawer("ExperimentalSettings");
     }
 
-    private async void MenuItemExitManagement_OnClick(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            await ManagementService.ExitManagementAsync();
-        }
-        catch (Exception ex)
-        {
-            Logger.LogError(ex, "无法退出管理。");
-            CommonDialog.ShowError($"无法退出管理：{ex.Message}");
-        }
-    }
-
     private void MenuItemAppLogs_OnClick(object sender, RoutedEventArgs e)
     {
         App.GetService<AppLogsWindow>().Open();
@@ -497,17 +486,7 @@ public partial class SettingsWindowNew : MyWindow
             e.Accepted = false;
             return;
         }
-        if (item.Category is SettingsPageCategory.Internal or SettingsPageCategory.External && ManagementService.Policy.DisableSettingsEditing)
-        {
-            e.Accepted = false;
-            return;
-        }
-        if (item.Category == SettingsPageCategory.Debug && ManagementService.Policy.DisableDebugMenu)
-        {
-            e.Accepted = false;
-            return;
-        }
-
+        
         if (item.Category == SettingsPageCategory.Debug && !SettingsService.Settings.IsDebugOptionsEnabled)
         {
             e.Accepted = false;
@@ -583,10 +562,6 @@ public partial class SettingsWindowNew : MyWindow
 
     private async void MenuItemRestartToRecovery_OnClick(object sender, RoutedEventArgs e)
     {
-        if (!await ManagementService.AuthorizeByLevel(ManagementService.CredentialConfig.ExitApplicationAuthorizeLevel))
-        {
-            return;
-        }
         AppBase.Current.Restart(["-m", "-r"]);
     }
 
@@ -684,5 +659,21 @@ public partial class SettingsWindowNew : MyWindow
 
         sb.Children.Add(daX);
         sb.Begin(this);
+    }
+
+    private string? _lastPageId;
+
+    private void ReleaseFrameContent()
+    {
+        if (NavigationFrame == null)
+            return;
+
+        // 2. 先清 Content（这一步可能往 journal 里加一条 null）
+        NavigationFrame.Content = null;
+
+        // 3. 再循环清 back journal
+        var nav = NavigationFrame.NavigationService;
+        while(nav.CanGoBack)
+            nav.RemoveBackEntry();
     }
 }

@@ -1,4 +1,4 @@
-﻿<controls:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.AppearanceSettingsPage"
+<controls:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.AppearanceSettingsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -95,6 +95,27 @@
                         <TextBox Text="{Binding SettingsService.Settings.MainWindowLineVerticalMargin, Converter={StaticResource IntToStringConverter}}"
                                  Width="50"/>
                     </StackPanel>
+                </controls1:SettingsCard.Switcher>
+            </controls1:SettingsCard>
+            <!-- 分体岛 -->
+            <controls1:SettingsCard IconGlyph="ArrowSplitHorizontal" Header="分体岛"
+                                    Description="将每一行的顶级组件显示为独立的小岛。">
+                <controls1:SettingsCard.Switcher>
+                    <ToggleButton VerticalAlignment="Center"
+                                  IsChecked="{Binding SettingsService.Settings.IsSplitIslandEnabled}" />
+                </controls1:SettingsCard.Switcher>
+            </controls1:SettingsCard>
+            <!-- 分体岛间距 -->
+            <controls1:SettingsCard IconGlyph="ArrowExpandHorizontal" Header="分体岛间距"
+                                    Description="分体岛之间的水平间距。">
+                <controls1:SettingsCard.Switcher>
+                    <Slider Width="180" Minimum="0" Maximum="40"
+                            Value="{Binding SettingsService.Settings.SplitIslandSpacing}"
+                            IsEnabled="{Binding SettingsService.Settings.IsSplitIslandEnabled}"
+                            AutoToolTipPlacement="BottomRight"
+                            TickFrequency="1"
+                            IsSnapToTickEnabled="True"
+                            AutoToolTipPrecision="1" />
                 </controls1:SettingsCard.Switcher>
             </controls1:SettingsCard>
             <Separator Margin="0 16 0 8" />

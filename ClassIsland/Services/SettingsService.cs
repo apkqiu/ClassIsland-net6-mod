@@ -8,7 +8,6 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
-using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Models.Components;
 using ClassIsland.Shared.Helpers;
 using ClassIsland.Models;
@@ -19,7 +18,7 @@ using System.Text.Json.Serialization;
 
 namespace ClassIsland.Services;
 
-public class SettingsService(ILogger<SettingsService> Logger, IManagementService ManagementService)
+public class SettingsService(ILogger<SettingsService> Logger)
     : INotifyPropertyChanged
 {
     private Settings _settings = new();
@@ -35,23 +34,6 @@ public class SettingsService(ILogger<SettingsService> Logger, IManagementService
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public bool WillMigrateProfileTrustedState { get; set; } = false;
-
-    private async Task LoadManagementSettingsAsync()
-    {
-        if (!ManagementService.Manifest.DefaultSettingsSource.IsNewerAndNotNull(ManagementService.Versions
-                .DefaultSettingsVersion) ||
-            ManagementService.Connection == null)
-        {
-            return;
-        }
-
-        Logger.LogInformation("拉取集控默认设置");
-        var url = ManagementService.Manifest.DefaultSettingsSource.Value!;
-        var settings = await ManagementService.Connection.GetJsonAsync<Settings>(url);
-        Settings = settings;
-        Settings.PropertyChanged += (sender, args) => SettingsChanged(args.PropertyName!);
-        Logger.LogTrace("拉取集控默认设置成功！");
-    }
 
     public async Task LoadSettingsAsync()
     {
@@ -71,10 +53,6 @@ public class SettingsService(ILogger<SettingsService> Logger, IManagementService
             }
 
             // 当还没有初始化应用且启用集控时，从集控拉取设置。
-            if (ManagementService.IsManagementEnabled && !Settings.IsWelcomeWindowShowed)
-            {
-                await LoadManagementSettingsAsync();
-            }
         }
         catch (Exception ex)
         {
@@ -89,10 +67,6 @@ public class SettingsService(ILogger<SettingsService> Logger, IManagementService
         }
 
         var requiresRestarting = false;
-        if (!SkipMigration)
-        {
-            MigrateSettings(out requiresRestarting);
-        }
 
         Settings.LastAppVersion = Assembly.GetExecutingAssembly().GetName().Version!;
 
@@ -114,108 +88,6 @@ public class SettingsService(ILogger<SettingsService> Logger, IManagementService
 
         return (T?)Settings.MiniInfoProviderSettings[key.ToLower()] ?? fallback;
     }
-
-#pragma warning disable CS0612 // 类型或成员已过时
-    private void MigrateSettings(out bool requiresRestarting)
-    {
-        requiresRestarting = false;
-        if (Assembly.GetExecutingAssembly().GetName().Version < Version.Parse("1.4.1.0"))
-        {
-            return;
-        }
-        if (Settings.LastAppVersion < Version.Parse("1.4.1.0"))  // 从 1.4.1.0 以前的版本升级
-        {
-            var componentsService = App.GetService<IComponentsService>();
-            componentsService.CurrentComponents.Clear();
-            var island = componentsService.CurrentComponents;
-            var miniInfo = Settings.SelectedMiniInfoProvider?.ToUpper() switch
-            {
-                // 日期
-                "D9FC55D6-8061-4C21-B521-6B0532FF735F" => new ComponentSettings
-                    { Id = "DF3F8295-21F6-482E-BADA-FA0E5F14BB66" },
-                // 天气简报 
-                "EA336289-5A60-49EF-AD36-858109F37644" => new ComponentSettings
-                {
-                    Id = "CA495086-E297-4BEB-9603-C5C1C1A8551E",
-                    Settings = new WeatherComponentSettings()
-                    {
-                        ShowAlerts = TryGetDictionaryValue(Settings.MiniInfoProviderSettings,
-                                "EA336289-5A60-49EF-AD36-858109F37644", new WeatherMiniInfoProviderSettings())
-                            .IsAlertEnabled
-                    }
-                },
-                // 倒计时日 
-                "DE09B49D-FE61-11EE-9DF4-43208C458CC8" => new ComponentSettings
-                {
-                    Id = "7C645D35-8151-48BA-B4AC-15017460D994",
-                    Settings = new CountDownComponentSettings()
-                    {
-                        CountDownName =
-                            TryGetDictionaryValue<CountDownMiniInfoProviderSettings>(Settings.MiniInfoProviderSettings,
-                                "DE09B49D-FE61-11EE-9DF4-43208C458CC8").countDownName,
-                        FontColor = TryGetDictionaryValue<CountDownMiniInfoProviderSettings>(
-                            Settings.MiniInfoProviderSettings, "DE09B49D-FE61-11EE-9DF4-43208C458CC8").fontColor,
-                        FontSize = TryGetDictionaryValue<CountDownMiniInfoProviderSettings>(
-                            Settings.MiniInfoProviderSettings, "DE09B49D-FE61-11EE-9DF4-43208C458CC8").fontSize,
-                        OverTime = TryGetDictionaryValue<CountDownMiniInfoProviderSettings>(
-                            Settings.MiniInfoProviderSettings, "DE09B49D-FE61-11EE-9DF4-43208C458CC8").overTime
-                    }
-                },
-                _ => new ComponentSettings { Id = "DF3F8295-21F6-482E-BADA-FA0E5F14BB66" }
-            };
-            if (Settings.ShowDate)
-            {
-                island.Add(miniInfo);
-            }
-
-            island.Add(new ComponentSettings()
-            {
-                Id = "1DB2017D-E374-4BC6-9D57-0B4ADF03A6B8",
-                Settings = new LessonControlSettings()
-                {
-                    CountdownSeconds = Settings.CountdownSeconds,
-                    ExtraInfoType = Settings.ExtraInfoType,
-                    IsCountdownEnabled = Settings.IsCountdownEnabled,
-                    ShowExtraInfoOnTimePoint = Settings.ShowExtraInfoOnTimePoint
-                }
-            });
-            Settings.ShowComponentsMigrateTip = true;
-            Settings.IsMigratedFromv1_4 = true;
-            Logger.LogInformation("成功迁移了 1.4.1.0 以前的设置。");
-        }
-
-        if (Settings.LastAppVersion < Version.Parse("1.4.3.0"))
-        {
-            Settings.IsSentryEnabled = Settings.IsReportingEnabled;
-            requiresRestarting = true;
-            Logger.LogInformation("成功迁移了 1.4.3.0 以前的设置。");
-        }
-
-        // 旧城市Id 迁移到 新城市Id
-        if (int.TryParse(Settings.CityId, out var oldCityId))
-        {
-            Settings.CityId = $"weathercn:{oldCityId}";
-            Logger.LogInformation("新格式城市Id转换完成！");
-        }
-        
-        if (Settings.LastAppVersion < Version.Parse("1.5.3.0"))
-        {
-            Settings.SelectedUpdateChannelV2 = Settings.SelectedChannel switch
-            {
-                "https://install.appcenter.ms/api/v0.1/apps/hellowrc/classisland/distribution_groups/public" =>
-                    "stable",
-                "https://install.appcenter.ms/api/v0.1/apps/hellowrc/classisland/distribution_groups/publicbeta" => "beta",
-                _ => "stable"
-            };
-            Logger.LogInformation("成功迁移了 1.5.3.0 以前的设置。");
-        }
-        if (Settings.LastAppVersion < Version.Parse("1.5.4.0"))
-        {
-            WillMigrateProfileTrustedState = true;
-            Logger.LogInformation("成功迁移了 1.5.4.0 以前的设置。");
-        }
-    }
-#pragma warning restore CS0612 // 类型或成员已过时
 
     public void SaveSettings(string note = "")
     {

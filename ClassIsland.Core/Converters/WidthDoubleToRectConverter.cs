@@ -21,6 +21,13 @@ public class WidthDoubleToRectConverter : IMultiValueConverter
 
     public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
     {
+        // 分裂岛模式下每个组件拥有自己的圆角背景，无需再对整行做圆角裁剪。
+        // 只有显示提醒、或关闭分体岛恢复整行大岛时才需要这个裁剪。
+        if (values.Length > 6 && values[6] is false && (values.Length <= 7 || values[7] is true))
+        {
+            return null;
+        }
+
         var w = Math.Max(0, values[0] as double? ?? 0);
         var gw = Math.Max(0, values[1] as double? ?? 0);
         var gh = Math.Max(0, values[2] as double? ?? 0);

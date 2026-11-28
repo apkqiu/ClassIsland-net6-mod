@@ -11,8 +11,8 @@ public class HangService : ObservableRecipient, IHangService
 {
     private bool _isHang = false;
     private bool _isChecking = false;
-    private const int CHECK_INTERVAL_MS = 500;
-    private const int HANG_MS = 100;
+    private const int CHECK_INTERVAL_MS = 1000;
+    private const int HANG_MS = 500;
 
 
     public bool IsHang

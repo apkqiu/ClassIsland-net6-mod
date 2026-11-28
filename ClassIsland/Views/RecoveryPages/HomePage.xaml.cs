@@ -207,10 +207,6 @@ public partial class HomePage : Page
             {
                 Directory.Delete(Path.Combine(App.AppRootFolderPath, "Profiles"), true);
             }
-            if (Directory.Exists(PluginService.PluginsRootPath))
-            {
-                Directory.Delete(PluginService.PluginsRootPath, true);
-            }
 
             CommonDialog.ShowInfo($"操作成功完成。");
         }

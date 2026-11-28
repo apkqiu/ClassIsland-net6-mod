@@ -1,22 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Diagnostics.Tracing;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Management;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Forms;
-using System.Windows.Interop;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Services.Logging;
-using ClassIsland.Services.Management;
 
 using Microsoft.Extensions.Logging;
 using Clipboard = System.Windows.Forms.Clipboard;
@@ -104,10 +99,6 @@ public class DiagnosticService(SettingsService settingsService, FileFolderServic
             Directory.CreateDirectory(Path.Combine(temp, "Management/"));
             Directory.CreateDirectory(Path.Combine(temp, "Config/"));
             Directory.CreateDirectory(Path.Combine(temp, "Logs/"));
-            foreach (var file in Directory.GetFiles(ManagementService.ManagementConfigureFolderPath))
-            {
-                File.Copy(file, Path.Combine(temp, "Management/", Path.GetFileName(file)));
-            }
             File.Copy(Path.Combine(App.AppRootFolderPath, "./Profiles", profile), Path.Combine(temp, "Profiles/",  profile));
             FileFolderService.CopyFolder(Path.Combine(App.AppConfigPath), Path.Combine(temp, "Config/"));
             FileFolderService.CopyFolder(Path.Combine(App.AppLogFolderPath), Path.Combine(temp, "Logs/"));

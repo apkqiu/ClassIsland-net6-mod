@@ -145,10 +145,4 @@ public partial class AutomationSettingsPage
             UseShellExecute = true
         });
     }
-
-    private void ButtonAgreeAutomationNotice_OnClick(object sender, RoutedEventArgs e)
-    {
-        SettingsService.Settings.IsAutomationEnabled = true;
-        SettingsService.Settings.IsAutomationWarningVisible = false;
-    }
 }

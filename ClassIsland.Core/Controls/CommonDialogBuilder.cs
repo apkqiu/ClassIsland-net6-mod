@@ -4,7 +4,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Enums;
 using ClassIsland.Shared;
 
@@ -91,17 +90,7 @@ public class CommonDialogBuilder
     /// <returns>原来的 <see cref="CommonDialogBuilder"/> 对象</returns>
     public CommonDialogBuilder SetIconKind(CommonDialogIconKind kind)
     {
-        var managementService = IAppHost.TryGetService<IManagementService>();
-        return managementService?.Policy.DisableEasterEggs == true
-            ? kind switch
-            {
-                CommonDialogIconKind.Information => SetPackIcon(PackIconKind.InfoCircle),
-                CommonDialogIconKind.Hint => SetPackIcon(PackIconKind.WarningCircle),
-                CommonDialogIconKind.Forbidden => SetPackIcon(PackIconKind.AlertOctagon),
-                CommonDialogIconKind.Error => SetPackIcon(PackIconKind.CloseCircle),
-                _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null)
-            }
-            : kind switch
+        return kind switch
             {
                 CommonDialogIconKind.Information => SetBitmapIcon(new Uri("/Assets/HoYoStickers/帕姆_点赞.png",
                     UriKind.RelativeOrAbsolute)),

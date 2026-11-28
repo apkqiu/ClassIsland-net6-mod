@@ -376,18 +376,6 @@
                                         <Run Text="需要重启" />
                                     </TextBlock>
                                 </materialDesign:Chip>
-                                <materialDesign:Chip
-                                    Visibility="{Binding ManagementService.IsManagementEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                    Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
-                                    ToolTip="查看您的单位/组织如何管理此ClassIsland实例。"
-                                    Icon="{materialDesign:PackIcon WorkOutline}">
-                                    <materialDesign:Chip.CommandParameter>
-                                        <controls2:ManagementInfoControl />
-                                    </materialDesign:Chip.CommandParameter>
-                                    <TextBlock>
-                                        <Run Text="由贵单位管理" />
-                                    </TextBlock>
-                                </materialDesign:Chip>
                                 <TextBlock Text="{x:Static ci:App.AppVersion}"
                                            Margin="8 0 0 0"
                                            VerticalAlignment="Center"
@@ -406,22 +394,6 @@
                                             <MenuItem Icon="{materialDesign:PackIcon SwapHorizontal}"
                                                       Header="创建快捷换课图标"
                                                       Click="MenuItemAddClassSwapShortcut_OnClick"/>
-                                            <Separator/>
-                                            <MenuItem Icon="{materialDesign:PackIcon WorkOutline}" Header="集控选项…"
-                                                      Command="{x:Static commands:UriNavigationCommands.UriNavigationCommand}"
-                                                      CommandParameter="classisland://app/settings/management?ci_keepHistory=true">
-                                            </MenuItem>
-                                            <MenuItem Icon="{materialDesign:PackIcon BriefcaseAddOutline}" Header="加入管理…"
-                                                  Visibility="{Binding ManagementService.IsManagementEnabled, Converter={StaticResource InverseBoolToVisConverter}}"
-                                                  Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}">
-                                                <MenuItem.CommandParameter>
-                                                    <controls2:JoinManagementDialog/>
-                                                </MenuItem.CommandParameter>
-                                            </MenuItem>
-                                            <MenuItem Icon="{materialDesign:PackIcon BriefcaseOffOutline}" Header="退出管理…"
-                                                  Click="MenuItemExitManagement_OnClick" 
-                                                  Visibility="{Binding ManagementService.IsManagementEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            </MenuItem>
                                             <Separator/>
                                             <MenuItem Icon="{materialDesign:PackIcon FileDocumentOutline}"
                                                   Header="日志…"

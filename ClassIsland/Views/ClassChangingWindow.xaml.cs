@@ -3,13 +3,10 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
-using ClassIsland.Controls;
 using ClassIsland.Core.Abstractions.Services;
-using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Controls;
 using ClassIsland.Shared.Models.Profile;
 using ClassIsland.Services;
-using ClassIsland.Services.Management;
 using ClassIsland.ViewModels;
 
 using MaterialDesignThemes.Wpf;
@@ -27,7 +24,6 @@ public partial class ClassChangingWindow : MyWindow
 
     public IProfileService ProfileService { get; } = App.GetService<IProfileService>();
 
-    public IManagementService ManagementService { get; } = App.GetService<IManagementService>();
 
     public static readonly DependencyProperty ClassPlanProperty = DependencyProperty.Register(
         nameof(ClassPlan), typeof(ClassPlan), typeof(ClassChangingWindow), new PropertyMetadata(default(ClassPlan)));
